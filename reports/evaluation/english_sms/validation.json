@@ -1,0 +1,702 @@
+{
+  "dataset": "uci_sms_spam",
+  "dataset_version_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "partition_sha256": {
+    "train": "fb9df2950c855d9facde81a46932c548b1ab37dc770a6f8d8ef413fa8346eb5d",
+    "validation": "907488dedcb0de6055ef26561074c60b9a0d555c806eb87178436e8e8b06e986",
+    "test": "382c403b0c5f3dd0747153f4fad91ed3147e6d07404742778666ba1ca3af616b",
+    "combined": "fc1d31044320d7fe0a64dbd43df3c403036364a925c19a7e8b72ea2b0fa48acf"
+  },
+  "split_counts": {
+    "train": 3685,
+    "validation": 738,
+    "test": 737
+  },
+  "label_mapping": {
+    "ham": "legitimate SMS",
+    "spam": "unsolicited SMS"
+  },
+  "confusion_matrix_order": [
+    "ham",
+    "spam"
+  ],
+  "seed": 42,
+  "numerical_threads": 1,
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "selection": "Highest validation macro F1; exact ties use the reported row order.",
+  "evaluated_split": "validation",
+  "validation_candidate": "nb_combined",
+  "results": [
+    {
+      "name": "majority",
+      "fit_seconds": 0.0037798000012116972,
+      "constant_label": "ham",
+      "accuracy": 0.8753387533875339,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.4667630057803468,
+      "per_class": {
+        "ham": {
+          "precision": 0.8753387533875339,
+          "recall": 1.0,
+          "f1": 0.9335260115606936,
+          "support": 646
+        },
+        "spam": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          92,
+          0
+        ]
+      ],
+      "average_precision": null
+    },
+    {
+      "name": "keywords",
+      "fit_seconds": 0.0,
+      "keywords": [
+        "free",
+        "winner",
+        "claim",
+        "prize",
+        "cash",
+        "urgent",
+        "call now",
+        "text stop"
+      ],
+      "default_label": "ham",
+      "accuracy": 0.924119241192412,
+      "balanced_accuracy": 0.7329384843182124,
+      "macro_f1": 0.7845345345345345,
+      "per_class": {
+        "ham": {
+          "precision": 0.9300291545189504,
+          "recall": 0.9876160990712074,
+          "f1": 0.9579579579579579,
+          "support": 646
+        },
+        "spam": {
+          "precision": 0.8461538461538461,
+          "recall": 0.4782608695652174,
+          "f1": 0.6111111111111112,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          638,
+          8
+        ],
+        [
+          48,
+          44
+        ]
+      ],
+      "average_precision": null
+    },
+    {
+      "name": "nb_word",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1.0,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "fit_seconds": 0.258060199997999,
+      "warnings": [],
+      "score_kind": "uncalibrated_spam_probability_output",
+      "artifact": "models/english_sms/nb_word.joblib",
+      "artifact_sha256": "378a8ca20ca93a78e6db761822adda922ee6a5743f1c50e286336e071d6947b5",
+      "accuracy": 0.9728997289972899,
+      "balanced_accuracy": 0.8913043478260869,
+      "macro_f1": 0.9314024390243902,
+      "per_class": {
+        "ham": {
+          "precision": 0.96996996996997,
+          "recall": 1.0,
+          "f1": 0.9847560975609756,
+          "support": 646
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.782608695652174,
+          "f1": 0.8780487804878049,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          20,
+          72
+        ]
+      ],
+      "average_precision": 0.9752281866599115
+    },
+    {
+      "name": "nb_char",
+      "feature_set": "char",
+      "features": {
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1.0,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "fit_seconds": 0.8851333999991766,
+      "warnings": [],
+      "score_kind": "uncalibrated_spam_probability_output",
+      "artifact": "models/english_sms/nb_char.joblib",
+      "artifact_sha256": "1aeef6eb56e7ef0ab052a064168ee9b04f1722f1475206908e5876cd697be8d6",
+      "accuracy": 0.989159891598916,
+      "balanced_accuracy": 0.9565217391304348,
+      "macro_f1": 0.9741958041958042,
+      "per_class": {
+        "ham": {
+          "precision": 0.9877675840978594,
+          "recall": 1.0,
+          "f1": 0.9938461538461538,
+          "support": 646
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.9130434782608695,
+          "f1": 0.9545454545454546,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          8,
+          84
+        ]
+      ],
+      "average_precision": 0.9873520880843034
+    },
+    {
+      "name": "nb_combined",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1.0,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "fit_seconds": 1.1974999000012758,
+      "warnings": [],
+      "score_kind": "uncalibrated_spam_probability_output",
+      "artifact": "models/english_sms/nb_combined.joblib",
+      "artifact_sha256": "04d2739cbdb57e2a8fd58e4d39041ce64c144facc6263eb53da7532c13197104",
+      "accuracy": 0.9905149051490515,
+      "balanced_accuracy": 0.9619565217391304,
+      "macro_f1": 0.9775316084080323,
+      "per_class": {
+        "ham": {
+          "precision": 0.9892802450229708,
+          "recall": 1.0,
+          "f1": 0.9946112394149346,
+          "support": 646
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.9239130434782609,
+          "f1": 0.96045197740113,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          7,
+          85
+        ]
+      ],
+      "average_precision": 0.985083717521582
+    },
+    {
+      "name": "lr_word",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1.0,
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 0.2611276999996335,
+      "warnings": [
+        {
+          "category": "FutureWarning",
+          "message": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default."
+        }
+      ],
+      "score_kind": "decision_margin",
+      "artifact": "models/english_sms/lr_word.joblib",
+      "artifact_sha256": "297d64c0949c9dacfe9be41467594805b32d7c68d02d057307533f32008abda1",
+      "accuracy": 0.975609756097561,
+      "balanced_accuracy": 0.9068347018441243,
+      "macro_f1": 0.9395478374836173,
+      "per_class": {
+        "ham": {
+          "precision": 0.974320241691843,
+          "recall": 0.9984520123839009,
+          "f1": 0.9862385321100917,
+          "support": 646
+        },
+        "spam": {
+          "precision": 0.9868421052631579,
+          "recall": 0.8152173913043478,
+          "f1": 0.8928571428571429,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          1
+        ],
+        [
+          17,
+          75
+        ]
+      ],
+      "average_precision": 0.9713061773031949
+    },
+    {
+      "name": "lr_char",
+      "feature_set": "char",
+      "features": {
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1.0,
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 0.9820622999977786,
+      "warnings": [
+        {
+          "category": "FutureWarning",
+          "message": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default."
+        }
+      ],
+      "score_kind": "decision_margin",
+      "artifact": "models/english_sms/lr_char.joblib",
+      "artifact_sha256": "1e5170d844bab934b75e70140d582054fd69c5ec8da0d39d423d42761df352dc",
+      "accuracy": 0.9742547425474255,
+      "balanced_accuracy": 0.8967391304347826,
+      "macro_f1": 0.9351778656126483,
+      "per_class": {
+        "ham": {
+          "precision": 0.9714285714285714,
+          "recall": 1.0,
+          "f1": 0.9855072463768116,
+          "support": 646
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.7934782608695652,
+          "f1": 0.8848484848484849,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          19,
+          73
+        ]
+      ],
+      "average_precision": 0.9896669312545815
+    },
+    {
+      "name": "lr_combined",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1.0,
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 1.2207458999982919,
+      "warnings": [
+        {
+          "category": "FutureWarning",
+          "message": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default."
+        }
+      ],
+      "score_kind": "decision_margin",
+      "artifact": "models/english_sms/lr_combined.joblib",
+      "artifact_sha256": "11fcb30df4420f294188673f084071b000010613fa7f5bd39b34c62020b03516",
+      "accuracy": 0.986449864498645,
+      "balanced_accuracy": 0.9456521739130435,
+      "macro_f1": 0.9674241220403623,
+      "per_class": {
+        "ham": {
+          "precision": 0.9847560975609756,
+          "recall": 1.0,
+          "f1": 0.9923195084485407,
+          "support": 646
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.8913043478260869,
+          "f1": 0.9425287356321839,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          646,
+          0
+        ],
+        [
+          10,
+          82
+        ]
+      ],
+      "average_precision": 0.99218805716767
+    },
+    {
+      "name": "svm_combined",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LinearSVC",
+      "model_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "fit_seconds": 1.2823258000025817,
+      "warnings": [],
+      "score_kind": "decision_margin",
+      "artifact": "models/english_sms/svm_combined.joblib",
+      "artifact_sha256": "e3384780b686dd845338036ef2aa0cf387a43fc0977509b8c3c17df2a88672cb",
+      "accuracy": 0.989159891598916,
+      "balanced_accuracy": 0.9611825279310808,
+      "macro_f1": 0.9744464257890272,
+      "per_class": {
+        "ham": {
+          "precision": 0.9892638036809815,
+          "recall": 0.9984520123839009,
+          "f1": 0.9938366718027735,
+          "support": 646
+        },
+        "spam": {
+          "precision": 0.9883720930232558,
+          "recall": 0.9239130434782609,
+          "f1": 0.9550561797752809,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          1
+        ],
+        [
+          7,
+          85
+        ]
+      ],
+      "average_precision": 0.9928873347917465
+    },
+    {
+      "name": "mlp_word",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "MLPClassifier",
+      "model_parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": "auto",
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          24
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 20,
+        "momentum": 0.9,
+        "n_iter_no_change": 10,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "fit_seconds": 3.663008700001228,
+      "warnings": [
+        {
+          "category": "ConvergenceWarning",
+          "message": "Stochastic Optimizer: Maximum iterations (20) reached and the optimization hasn't converged yet."
+        }
+      ],
+      "score_kind": "uncalibrated_spam_probability_output",
+      "artifact": "models/english_sms/mlp_word.joblib",
+      "artifact_sha256": "e2a94a1ca8c87a628b92ad39c5c77a1cc4fe4745f532390c64f5a5b7fb5caab0",
+      "accuracy": 0.9878048780487805,
+      "balanced_accuracy": 0.9557477453223853,
+      "macro_f1": 0.9711120679531844,
+      "per_class": {
+        "ham": {
+          "precision": 0.9877488514548239,
+          "recall": 0.9984520123839009,
+          "f1": 0.9930715935334873,
+          "support": 646
+        },
+        "spam": {
+          "precision": 0.9882352941176471,
+          "recall": 0.9130434782608695,
+          "f1": 0.9491525423728814,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          1
+        ],
+        [
+          8,
+          84
+        ]
+      ],
+      "average_precision": 0.9861295149200267
+    }
+  ]
+}

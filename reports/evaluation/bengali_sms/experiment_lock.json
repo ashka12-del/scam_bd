@@ -1,0 +1,594 @@
+{
+  "selected_primary": "svm_combined",
+  "selection": "Primary validation macro F1, then declaration order.",
+  "seed": 42,
+  "numerical_threads": 1,
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "threadpoolctl": "3.8.0",
+    "plotly": "7.3.0"
+  },
+  "label_order": [
+    "normal",
+    "promo",
+    "smish"
+  ],
+  "label_mapping": {
+    "smish": "fraudulent SMS designed to deceive recipients",
+    "promo": "legitimate marketing or commercial SMS",
+    "normal": "regular benign SMS"
+  },
+  "repository_revision": "9d7c131cc63187c54dfd069d8070776c82f0be45",
+  "input_sha256": {
+    "train": "9fb92ea7e185297f4dd66442a7ed5f11ffc82d501c1ca2ea38385f430b9fe18e",
+    "validation": "a6a652087bbc328618cc39720a3ec66be53e106d9184dcf83791bc4da705a1fc",
+    "test": "2719d61aaf82b4b38e256e7e0d5ecee4a19588a7f522b863c713a435d0dffa31"
+  },
+  "partition_sha256": {
+    "primary": {
+      "train": "b5d716aa332d013b70f6363f787731e53245359f99fde5b4fd52f74ac96e0ef1",
+      "validation": "b5ce463b57a8ca6538197502d64bb26e8054b889d9897daafe49fce0a0215f9f",
+      "test": "7bb9d3538ed90cdc012717d9bd4fb7c7027184e277a6e9356eb132f9f7131b3b"
+    },
+    "secondary": {
+      "train": "765c8c83f296df6146ba2f616403e545439cabb8d1c13e41b446a45ee73a0488",
+      "validation": "728f35b0e63f10738eecf574f97ba37671a05c3bd140119f84344b9b13ff9dd2",
+      "test": "2e88144ffd280cb9cdf1c7da67cec72e68eb2c2c7ab4e516a0cab5fc81486aa5"
+    }
+  },
+  "baselines": {
+    "keywords": {
+      "smish": [
+        "share otp",
+        "send otp",
+        "verify your account",
+        "account suspended",
+        "ওটিপি দিন",
+        "পিন দিন",
+        "অ্যাকাউন্ট বন্ধ",
+        "otp din",
+        "pin din",
+        "account bondho",
+        "verify korun"
+      ],
+      "promo": [
+        "discount",
+        "cashback",
+        "special offer",
+        "ছাড়",
+        "অফার",
+        "ক্যাশব্যাক",
+        "chhar",
+        "offer"
+      ]
+    },
+    "priority": [
+      "smish",
+      "promo"
+    ],
+    "default_label": "normal",
+    "matching": "Contiguous whole tokens after shared Unicode NFC, whitespace cleanup and lowercase.",
+    "majority_tie_order": [
+      "normal",
+      "promo",
+      "smish"
+    ]
+  },
+  "validation_sha256": "0931295a60050f43c11aa9d4604f46f11804acd1360d51e1bf76b1f6ca5796e7",
+  "freeze_manifest_sha256": "6f2b7122bf9dbc60040862987ee8ecfa9f6e97a58c500c9f15e7fc5d1a6fb3e8",
+  "code_sha256": {
+    "src/ml/multilingual.py": "9c85b47cae14ab6f4e9677c5cf6b51c07520ec10eadcd57003f74e32236f0f4f",
+    "src/ml/train_bengali.py": "12bf5df65c58597ab0855ace5e14e8ee9a6d96da06677a516fac11baabf64c8d",
+    "src/ml/text_features.py": "5982b2d7fc04af6853c1658de2ac2b98e23ff66471b62212a0a6a006d34fa422",
+    "src/preprocessing/text_preprocessing.py": "cd6be83f1ff2b84e07c96920be48fc99dcbb504039159c194dd6da514c1cc969"
+  },
+  "comparison": {
+    "primary": [
+      {
+        "name": "majority",
+        "constant_label": "smish",
+        "score_kind": null
+      },
+      {
+        "name": "keywords",
+        "score_kind": null
+      },
+      {
+        "name": "nb_word",
+        "feature_set": "word",
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1.0,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          }
+        },
+        "artifact": "models/bengali_sms/primary/nb_word.joblib",
+        "artifact_sha256": "9ea624b85e6c74ad0b3cd8f237a7a667cb6627ede921d4bacbcb49c69be46a4d",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "nb_char",
+        "feature_set": "char",
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1.0,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "features": {
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/primary/nb_char.joblib",
+        "artifact_sha256": "91cb7c4863aa688706d7ad64d0ad36152cb291a50a73f6a3e26ed5bd34d65984",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "nb_combined",
+        "feature_set": "combined",
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1.0,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/primary/nb_combined.joblib",
+        "artifact_sha256": "e9a031ee61ceec0401c195dbd6cfe9aa9eedd483f370e005f8a5c89855c747db",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "lr_word",
+        "feature_set": "word",
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": "deprecated",
+          "alpha": 1.0,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0.0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          }
+        },
+        "artifact": "models/bengali_sms/primary/lr_word.joblib",
+        "artifact_sha256": "8cf79fac5fb289e631eecb34b550c9018835c55cfcebfda8c95f1c18b9f856a8",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "lr_char",
+        "feature_set": "char",
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": "deprecated",
+          "alpha": 1.0,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0.0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "features": {
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/primary/lr_char.joblib",
+        "artifact_sha256": "c3fffae303bad9376dd9fa946d9681603853bfc710bc7f574960e505253c17cd",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "lr_combined",
+        "feature_set": "combined",
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": "deprecated",
+          "alpha": 1.0,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0.0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/primary/lr_combined.joblib",
+        "artifact_sha256": "b5fc822240bf13d769ea2f3d108e08bf6089ef52600dfc2abf8999e607f2d090",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "svm_combined",
+        "feature_set": "combined",
+        "estimator": "LinearSVC",
+        "model_parameters": {
+          "C": 1.0,
+          "class_weight": null,
+          "dual": "auto",
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "loss": "squared_hinge",
+          "max_iter": 1000,
+          "multi_class": "ovr",
+          "penalty": "l2",
+          "random_state": 42,
+          "tol": 0.0001,
+          "verbose": 0
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/primary/svm_combined.joblib",
+        "artifact_sha256": "6842ba9b554f041553ca595b58a19e647a0f096471429396d3beebba08ac2870",
+        "score_kind": "smish_one_vs_rest_decision_margin"
+      },
+      {
+        "name": "mlp_word",
+        "feature_set": "word",
+        "estimator": "MLPClassifier",
+        "model_parameters": {
+          "activation": "relu",
+          "alpha": 0.0001,
+          "batch_size": "auto",
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            24
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "max_fun": 15000,
+          "max_iter": 20,
+          "momentum": 0.9,
+          "n_iter_no_change": 10,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 42,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          }
+        },
+        "artifact": "models/bengali_sms/primary/mlp_word.joblib",
+        "artifact_sha256": "306e71dfb11a6615a3871c73133d24847d3f9c0cc61ffe6e50f38fea9a9134a8",
+        "score_kind": "uncalibrated_smish_probability_output"
+      }
+    ],
+    "secondary": [
+      {
+        "name": "majority",
+        "constant_label": "smish",
+        "score_kind": null
+      },
+      {
+        "name": "keywords",
+        "score_kind": null
+      },
+      {
+        "name": "svm_combined",
+        "feature_set": "combined",
+        "estimator": "LinearSVC",
+        "model_parameters": {
+          "C": 1.0,
+          "class_weight": null,
+          "dual": "auto",
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "loss": "squared_hinge",
+          "max_iter": 1000,
+          "multi_class": "ovr",
+          "penalty": "l2",
+          "random_state": 42,
+          "tol": 0.0001,
+          "verbose": 0
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/secondary/svm_combined.joblib",
+        "artifact_sha256": "b52a9927ef92fda71387ca4f2ee1cddcd31cbd8531c1ed3c79f7db92feec1efe",
+        "score_kind": "smish_one_vs_rest_decision_margin"
+      },
+      {
+        "name": "lr_combined",
+        "feature_set": "combined",
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": "deprecated",
+          "alpha": 1.0,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0.0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/secondary/lr_combined.joblib",
+        "artifact_sha256": "576ac6331fc0dd96d53778321f2f7f14549c596f665a899d235a57e76934d14f",
+        "score_kind": "uncalibrated_smish_probability_output"
+      },
+      {
+        "name": "nb_combined",
+        "feature_set": "combined",
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1.0,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 8000,
+            "tokenizer": "src.ml.multilingual.multilingual_tokens"
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "artifact": "models/bengali_sms/secondary/nb_combined.joblib",
+        "artifact_sha256": "b714015b0eb81439c4081117f6a2a3c698eb7520abdbb368d9c6dd51be7bbaa2",
+        "score_kind": "uncalibrated_smish_probability_output"
+      }
+    ]
+  }
+}

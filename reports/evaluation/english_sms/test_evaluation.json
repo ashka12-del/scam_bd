@@ -1,0 +1,1109 @@
+{
+  "evaluated_at_utc": "2026-12-28T00:55:05.001478+00:00",
+  "evaluated_split": "test",
+  "experiment_lock_sha256": "68d46d2a6b956c4109f56ff0e1c8e9051afa0886a5cd37c66ecce0fb91c35c87",
+  "experiment": {
+    "protocol": "Phase 3.1.1 final held-out English SMS",
+    "selected_model": "nb_combined",
+    "selection": "Highest validation macro F1; exact ties use the reported row order.",
+    "seed": 42,
+    "numerical_threads": 1,
+    "label_mapping": {
+      "ham": "legitimate SMS",
+      "spam": "unsolicited SMS"
+    },
+    "confusion_matrix_order": [
+      "ham",
+      "spam"
+    ],
+    "validation_versions": {
+      "python": "3.13.15",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "joblib": "1.6.0",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0"
+    },
+    "dataset_version_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+    "partition_sha256": {
+      "train": "fb9df2950c855d9facde81a46932c548b1ab37dc770a6f8d8ef413fa8346eb5d",
+      "validation": "907488dedcb0de6055ef26561074c60b9a0d555c806eb87178436e8e8b06e986",
+      "test": "382c403b0c5f3dd0747153f4fad91ed3147e6d07404742778666ba1ca3af616b",
+      "combined": "fc1d31044320d7fe0a64dbd43df3c403036364a925c19a7e8b72ea2b0fa48acf"
+    },
+    "checked_file_sha256": {
+      "reports/evaluation/english_sms/validation.json": "c926055537256a2904e926456899674b087372569273a02b922e51abb62bc1a0",
+      "src/ml/message_baselines.py": "d5240a82e9b1afce1c37eab3fd06ddbd82acfd5ac1c7fa91473c20357a7acbd4",
+      "src/ml/text_features.py": "5982b2d7fc04af6853c1658de2ac2b98e23ff66471b62212a0a6a006d34fa422",
+      "src/preprocessing/text_preprocessing.py": "cd6be83f1ff2b84e07c96920be48fc99dcbb504039159c194dd6da514c1cc969"
+    },
+    "comparison": [
+      {
+        "name": "majority",
+        "constant_label": "ham"
+      },
+      {
+        "name": "keywords",
+        "keywords": [
+          "free",
+          "winner",
+          "claim",
+          "prize",
+          "cash",
+          "urgent",
+          "call now",
+          "text stop"
+        ],
+        "default_label": "ham"
+      },
+      {
+        "name": "nb_word",
+        "artifact": "models/english_sms/nb_word.joblib",
+        "artifact_sha256": "378a8ca20ca93a78e6db761822adda922ee6a5743f1c50e286336e071d6947b5",
+        "feature_set": "word",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          }
+        },
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "score_kind": "uncalibrated_spam_probability_output"
+      },
+      {
+        "name": "nb_char",
+        "artifact": "models/english_sms/nb_char.joblib",
+        "artifact_sha256": "1aeef6eb56e7ef0ab052a064168ee9b04f1722f1475206908e5876cd697be8d6",
+        "feature_set": "char",
+        "features": {
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "score_kind": "uncalibrated_spam_probability_output"
+      },
+      {
+        "name": "nb_combined",
+        "artifact": "models/english_sms/nb_combined.joblib",
+        "artifact_sha256": "04d2739cbdb57e2a8fd58e4d39041ce64c144facc6263eb53da7532c13197104",
+        "feature_set": "combined",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "estimator": "MultinomialNB",
+        "model_parameters": {
+          "alpha": 1,
+          "class_prior": null,
+          "fit_prior": true,
+          "force_alpha": true
+        },
+        "score_kind": "uncalibrated_spam_probability_output"
+      },
+      {
+        "name": "lr_word",
+        "artifact": "models/english_sms/lr_word.joblib",
+        "artifact_sha256": "297d64c0949c9dacfe9be41467594805b32d7c68d02d057307533f32008abda1",
+        "feature_set": "word",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          }
+        },
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": 1,
+          "alpha": 1,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "score_kind": "decision_margin"
+      },
+      {
+        "name": "lr_char",
+        "artifact": "models/english_sms/lr_char.joblib",
+        "artifact_sha256": "1e5170d844bab934b75e70140d582054fd69c5ec8da0d39d423d42761df352dc",
+        "feature_set": "char",
+        "features": {
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": 1,
+          "alpha": 1,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "score_kind": "decision_margin"
+      },
+      {
+        "name": "lr_combined",
+        "artifact": "models/english_sms/lr_combined.joblib",
+        "artifact_sha256": "11fcb30df4420f294188673f084071b000010613fa7f5bd39b34c62020b03516",
+        "feature_set": "combined",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "estimator": "LogisticRegression",
+        "model_parameters": {
+          "C": 1,
+          "alpha": 1,
+          "class_weight": null,
+          "dual": "deprecated",
+          "fit_intercept": true,
+          "intercept_scaling": "deprecated",
+          "l1_ratio": 0,
+          "max_iter": 300,
+          "random_state": 42,
+          "solver": "auto",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "score_kind": "decision_margin"
+      },
+      {
+        "name": "svm_combined",
+        "artifact": "models/english_sms/svm_combined.joblib",
+        "artifact_sha256": "e3384780b686dd845338036ef2aa0cf387a43fc0977509b8c3c17df2a88672cb",
+        "feature_set": "combined",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          },
+          "char": {
+            "analyzer": "char",
+            "ngram_range": [
+              3,
+              5
+            ],
+            "min_df": 2,
+            "max_features": 12000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": null,
+            "vocabulary_size": 12000
+          }
+        },
+        "estimator": "LinearSVC",
+        "model_parameters": {
+          "C": 1,
+          "class_weight": null,
+          "dual": "auto",
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "loss": "squared_hinge",
+          "max_iter": 1000,
+          "multi_class": "ovr",
+          "penalty": "l2",
+          "random_state": 42,
+          "tol": 0.0001,
+          "verbose": 0
+        },
+        "score_kind": "decision_margin"
+      },
+      {
+        "name": "mlp_word",
+        "artifact": "models/english_sms/mlp_word.joblib",
+        "artifact_sha256": "e2a94a1ca8c87a628b92ad39c5c77a1cc4fe4745f532390c64f5a5b7fb5caab0",
+        "feature_set": "word",
+        "features": {
+          "word": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2,
+            "max_features": 8000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+            "vocabulary_size": 8000
+          }
+        },
+        "estimator": "MLPClassifier",
+        "model_parameters": {
+          "activation": "relu",
+          "alpha": 0.0001,
+          "batch_size": "auto",
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            24
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "max_fun": 15000,
+          "max_iter": 20,
+          "momentum": 0.9,
+          "n_iter_no_change": 10,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 42,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        },
+        "score_kind": "uncalibrated_spam_probability_output"
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "threadpoolctl": "3.8.0",
+    "plotly": "7.3.0"
+  },
+  "schema": [
+    "label",
+    "text",
+    "text_normalized",
+    "split"
+  ],
+  "split_counts": {
+    "train": 3685,
+    "validation": 738,
+    "test": 737
+  },
+  "test_support": {
+    "ham": 645,
+    "spam": 92
+  },
+  "overlaps": {
+    "exact_text": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "template_skeleton": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    }
+  },
+  "inference_timing": "Single batch; predict includes text transformation, excludes load, metrics and ranking scores.",
+  "results": [
+    {
+      "name": "majority",
+      "selected_on_validation": false,
+      "artifact_sha256": null,
+      "validation": {
+        "accuracy": 0.8753387533875339,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4667630057803468,
+        "per_class": {
+          "ham": {
+            "precision": 0.8753387533875339,
+            "recall": 1.0,
+            "f1": 0.9335260115606936,
+            "support": 646
+          },
+          "spam": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            92,
+            0
+          ]
+        ],
+        "average_precision": null
+      },
+      "macro_f1_change": -4.809984691700464e-05,
+      "score_kind": null,
+      "prediction_seconds": 1.1100000847363845e-05,
+      "prediction_ms_per_message": 1.5061059494387849e-05,
+      "mcc": 0.0,
+      "accuracy": 0.8751696065128901,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.4667149059334298,
+      "per_class": {
+        "ham": {
+          "precision": 0.8751696065128901,
+          "recall": 1.0,
+          "f1": 0.9334298118668596,
+          "support": 645
+        },
+        "spam": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          92,
+          0
+        ]
+      ],
+      "average_precision": null
+    },
+    {
+      "name": "keywords",
+      "selected_on_validation": false,
+      "artifact_sha256": null,
+      "validation": {
+        "accuracy": 0.924119241192412,
+        "balanced_accuracy": 0.7329384843182124,
+        "macro_f1": 0.7845345345345345,
+        "per_class": {
+          "ham": {
+            "precision": 0.9300291545189504,
+            "recall": 0.9876160990712074,
+            "f1": 0.9579579579579579,
+            "support": 646
+          },
+          "spam": {
+            "precision": 0.8461538461538461,
+            "recall": 0.4782608695652174,
+            "f1": 0.6111111111111112,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            638,
+            8
+          ],
+          [
+            48,
+            44
+          ]
+        ],
+        "average_precision": null
+      },
+      "macro_f1_change": 0.0508033913638084,
+      "score_kind": null,
+      "prediction_seconds": 0.007191199998487718,
+      "prediction_ms_per_message": 0.009757394841910065,
+      "mcc": 0.6776741916865969,
+      "accuracy": 0.9348710990502035,
+      "balanced_accuracy": 0.8043646781260533,
+      "macro_f1": 0.8353379258983429,
+      "per_class": {
+        "ham": {
+          "precision": 0.9488721804511279,
+          "recall": 0.9782945736434109,
+          "f1": 0.9633587786259542,
+          "support": 645
+        },
+        "spam": {
+          "precision": 0.8055555555555556,
+          "recall": 0.6304347826086957,
+          "f1": 0.7073170731707317,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          631,
+          14
+        ],
+        [
+          34,
+          58
+        ]
+      ],
+      "average_precision": null
+    },
+    {
+      "name": "nb_word",
+      "selected_on_validation": false,
+      "artifact_sha256": "378a8ca20ca93a78e6db761822adda922ee6a5743f1c50e286336e071d6947b5",
+      "validation": {
+        "accuracy": 0.9728997289972899,
+        "balanced_accuracy": 0.8913043478260869,
+        "macro_f1": 0.9314024390243902,
+        "per_class": {
+          "ham": {
+            "precision": 0.96996996996997,
+            "recall": 1.0,
+            "f1": 0.9847560975609756,
+            "support": 646
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.782608695652174,
+            "f1": 0.8780487804878049,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            20,
+            72
+          ]
+        ],
+        "average_precision": 0.9752281866599115
+      },
+      "macro_f1_change": -0.011589578617470453,
+      "score_kind": "uncalibrated_spam_probability_output",
+      "prediction_seconds": 0.026040299999294803,
+      "prediction_ms_per_message": 0.03533283581993867,
+      "mcc": 0.8509856912466783,
+      "accuracy": 0.9687924016282226,
+      "balanced_accuracy": 0.875,
+      "macro_f1": 0.9198128604069198,
+      "per_class": {
+        "ham": {
+          "precision": 0.9655688622754491,
+          "recall": 1.0,
+          "f1": 0.9824828636709825,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          23,
+          69
+        ]
+      ],
+      "average_precision": 0.9858245884162032
+    },
+    {
+      "name": "nb_char",
+      "selected_on_validation": false,
+      "artifact_sha256": "1aeef6eb56e7ef0ab052a064168ee9b04f1722f1475206908e5876cd697be8d6",
+      "validation": {
+        "accuracy": 0.989159891598916,
+        "balanced_accuracy": 0.9565217391304348,
+        "macro_f1": 0.9741958041958042,
+        "per_class": {
+          "ham": {
+            "precision": 0.9877675840978594,
+            "recall": 1.0,
+            "f1": 0.9938461538461538,
+            "support": 646
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.9130434782608695,
+            "f1": 0.9545454545454546,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            8,
+            84
+          ]
+        ],
+        "average_precision": 0.9873520880843034
+      },
+      "macro_f1_change": -0.0171959882066115,
+      "score_kind": "uncalibrated_spam_probability_output",
+      "prediction_seconds": 0.08106039999984205,
+      "prediction_ms_per_message": 0.10998697421959572,
+      "mcc": 0.9174587404918129,
+      "accuracy": 0.9823609226594301,
+      "balanced_accuracy": 0.9293478260869565,
+      "macro_f1": 0.9569998159891927,
+      "per_class": {
+        "ham": {
+          "precision": 0.9802431610942249,
+          "recall": 1.0,
+          "f1": 0.990023023791251,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.8586956521739131,
+          "f1": 0.9239766081871345,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          13,
+          79
+        ]
+      ],
+      "average_precision": 0.9813531982965383
+    },
+    {
+      "name": "nb_combined",
+      "selected_on_validation": true,
+      "artifact_sha256": "04d2739cbdb57e2a8fd58e4d39041ce64c144facc6263eb53da7532c13197104",
+      "validation": {
+        "accuracy": 0.9905149051490515,
+        "balanced_accuracy": 0.9619565217391304,
+        "macro_f1": 0.9775316084080323,
+        "per_class": {
+          "ham": {
+            "precision": 0.9892802450229708,
+            "recall": 1.0,
+            "f1": 0.9946112394149346,
+            "support": 646
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.9239130434782609,
+            "f1": 0.96045197740113,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            7,
+            85
+          ]
+        ],
+        "average_precision": 0.985083717521582
+      },
+      "macro_f1_change": -4.1547884234161e-06,
+      "score_kind": "uncalibrated_spam_probability_output",
+      "prediction_seconds": 0.10659129999839934,
+      "prediction_ms_per_message": 0.144628629577204,
+      "mcc": 0.9560301939069584,
+      "accuracy": 0.9905020352781547,
+      "balanced_accuracy": 0.9619565217391304,
+      "macro_f1": 0.9775274536196089,
+      "per_class": {
+        "ham": {
+          "precision": 0.9892638036809815,
+          "recall": 1.0,
+          "f1": 0.9946029298380878,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.9239130434782609,
+          "f1": 0.96045197740113,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          7,
+          85
+        ]
+      ],
+      "average_precision": 0.9867735475116185
+    },
+    {
+      "name": "lr_word",
+      "selected_on_validation": false,
+      "artifact_sha256": "297d64c0949c9dacfe9be41467594805b32d7c68d02d057307533f32008abda1",
+      "validation": {
+        "accuracy": 0.975609756097561,
+        "balanced_accuracy": 0.9068347018441243,
+        "macro_f1": 0.9395478374836173,
+        "per_class": {
+          "ham": {
+            "precision": 0.974320241691843,
+            "recall": 0.9984520123839009,
+            "f1": 0.9862385321100917,
+            "support": 646
+          },
+          "spam": {
+            "precision": 0.9868421052631579,
+            "recall": 0.8152173913043478,
+            "f1": 0.8928571428571429,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            645,
+            1
+          ],
+          [
+            17,
+            75
+          ]
+        ],
+        "average_precision": 0.9713061773031949
+      },
+      "macro_f1_change": -0.000645438898450923,
+      "score_kind": "decision_margin",
+      "prediction_seconds": 0.023518999998486834,
+      "prediction_ms_per_message": 0.03191180461124401,
+      "mcc": 0.8845961386678862,
+      "accuracy": 0.9755766621438263,
+      "balanced_accuracy": 0.9021739130434783,
+      "macro_f1": 0.9389023985851663,
+      "per_class": {
+        "ham": {
+          "precision": 0.9728506787330317,
+          "recall": 1.0,
+          "f1": 0.9862385321100917,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.8043478260869565,
+          "f1": 0.891566265060241,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          18,
+          74
+        ]
+      ],
+      "average_precision": 0.9960647483042274
+    },
+    {
+      "name": "lr_char",
+      "selected_on_validation": false,
+      "artifact_sha256": "1e5170d844bab934b75e70140d582054fd69c5ec8da0d39d423d42761df352dc",
+      "validation": {
+        "accuracy": 0.9742547425474255,
+        "balanced_accuracy": 0.8967391304347826,
+        "macro_f1": 0.9351778656126483,
+        "per_class": {
+          "ham": {
+            "precision": 0.9714285714285714,
+            "recall": 1.0,
+            "f1": 0.9855072463768116,
+            "support": 646
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.7934782608695652,
+            "f1": 0.8848484848484849,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            19,
+            73
+          ]
+        ],
+        "average_precision": 0.9896669312545815
+      },
+      "macro_f1_change": -0.011463246522012915,
+      "score_kind": "decision_margin",
+      "prediction_seconds": 0.07582810000167228,
+      "prediction_ms_per_message": 0.10288751696292033,
+      "mcc": 0.857772357702792,
+      "accuracy": 0.9701492537313433,
+      "balanced_accuracy": 0.8804347826086957,
+      "macro_f1": 0.9237146190906353,
+      "per_class": {
+        "ham": {
+          "precision": 0.967016491754123,
+          "recall": 1.0,
+          "f1": 0.9832317073170732,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.7608695652173914,
+          "f1": 0.8641975308641975,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          22,
+          70
+        ]
+      ],
+      "average_precision": 0.996420939357421
+    },
+    {
+      "name": "lr_combined",
+      "selected_on_validation": false,
+      "artifact_sha256": "11fcb30df4420f294188673f084071b000010613fa7f5bd39b34c62020b03516",
+      "validation": {
+        "accuracy": 0.986449864498645,
+        "balanced_accuracy": 0.9456521739130435,
+        "macro_f1": 0.9674241220403623,
+        "per_class": {
+          "ham": {
+            "precision": 0.9847560975609756,
+            "recall": 1.0,
+            "f1": 0.9923195084485407,
+            "support": 646
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.8913043478260869,
+            "f1": 0.9425287356321839,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            646,
+            0
+          ],
+          [
+            10,
+            82
+          ]
+        ],
+        "average_precision": 0.99218805716767
+      },
+      "macro_f1_change": -0.006916137901470387,
+      "score_kind": "decision_margin",
+      "prediction_seconds": 0.12947520000307122,
+      "prediction_ms_per_message": 0.1756786974261482,
+      "mcc": 0.9239495374030241,
+      "accuracy": 0.9837177747625508,
+      "balanced_accuracy": 0.9347826086956521,
+      "macro_f1": 0.9605079841388919,
+      "per_class": {
+        "ham": {
+          "precision": 0.9817351598173516,
+          "recall": 1.0,
+          "f1": 0.9907834101382489,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.8695652173913043,
+          "f1": 0.9302325581395349,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          12,
+          80
+        ]
+      ],
+      "average_precision": 0.9985739863387378
+    },
+    {
+      "name": "svm_combined",
+      "selected_on_validation": false,
+      "artifact_sha256": "e3384780b686dd845338036ef2aa0cf387a43fc0977509b8c3c17df2a88672cb",
+      "validation": {
+        "accuracy": 0.989159891598916,
+        "balanced_accuracy": 0.9611825279310808,
+        "macro_f1": 0.9744464257890272,
+        "per_class": {
+          "ham": {
+            "precision": 0.9892638036809815,
+            "recall": 0.9984520123839009,
+            "f1": 0.9938366718027735,
+            "support": 646
+          },
+          "spam": {
+            "precision": 0.9883720930232558,
+            "recall": 0.9239130434782609,
+            "f1": 0.9550561797752809,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            645,
+            1
+          ],
+          [
+            7,
+            85
+          ]
+        ],
+        "average_precision": 0.9928873347917465
+      },
+      "macro_f1_change": 0.0030810278305817285,
+      "score_kind": "decision_margin",
+      "prediction_seconds": 0.10282759999972768,
+      "prediction_ms_per_message": 0.13952184531849074,
+      "mcc": 0.9560301939069584,
+      "accuracy": 0.9905020352781547,
+      "balanced_accuracy": 0.9619565217391304,
+      "macro_f1": 0.9775274536196089,
+      "per_class": {
+        "ham": {
+          "precision": 0.9892638036809815,
+          "recall": 1.0,
+          "f1": 0.9946029298380878,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.9239130434782609,
+          "f1": 0.96045197740113,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          7,
+          85
+        ]
+      ],
+      "average_precision": 0.9987107617025712
+    },
+    {
+      "name": "mlp_word",
+      "selected_on_validation": false,
+      "artifact_sha256": "e2a94a1ca8c87a628b92ad39c5c77a1cc4fe4745f532390c64f5a5b7fb5caab0",
+      "validation": {
+        "accuracy": 0.9878048780487805,
+        "balanced_accuracy": 0.9557477453223853,
+        "macro_f1": 0.9711120679531844,
+        "per_class": {
+          "ham": {
+            "precision": 0.9877488514548239,
+            "recall": 0.9984520123839009,
+            "f1": 0.9930715935334873,
+            "support": 646
+          },
+          "spam": {
+            "precision": 0.9882352941176471,
+            "recall": 0.9130434782608695,
+            "f1": 0.9491525423728814,
+            "support": 92
+          }
+        },
+        "confusion_matrix": [
+          [
+            645,
+            1
+          ],
+          [
+            8,
+            84
+          ]
+        ],
+        "average_precision": 0.9861295149200267
+      },
+      "macro_f1_change": 0.009719184647731138,
+      "score_kind": "uncalibrated_spam_probability_output",
+      "prediction_seconds": 0.02662849999978789,
+      "prediction_ms_per_message": 0.036130936227663356,
+      "mcc": 0.9623757586210318,
+      "accuracy": 0.9918588873812755,
+      "balanced_accuracy": 0.9673913043478262,
+      "macro_f1": 0.9808312526009155,
+      "per_class": {
+        "ham": {
+          "precision": 0.9907834101382489,
+          "recall": 1.0,
+          "f1": 0.9953703703703703,
+          "support": 645
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.9347826086956522,
+          "f1": 0.9662921348314607,
+          "support": 92
+        }
+      },
+      "confusion_matrix": [
+        [
+          645,
+          0
+        ],
+        [
+          6,
+          86
+        ]
+      ],
+      "average_precision": 0.9943330448324145
+    }
+  ]
+}

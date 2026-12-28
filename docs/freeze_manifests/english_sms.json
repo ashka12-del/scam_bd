@@ -1,0 +1,53 @@
+{
+  "dataset": "uci_sms_spam",
+  "input_file": "data/raw/uci_sms_spam/SMSSpamCollection",
+  "input_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "random_state": 42,
+  "split_strategy": "StratifiedGroupKFold_7fold_5_1_1_by_template_skeleton_after_exact_dedup",
+  "original_label_definitions": {
+    "ham": "legitimate SMS",
+    "spam": "unsolicited SMS (not strictly scam)"
+  },
+  "split_counts": {
+    "train": 3685,
+    "validation": 738,
+    "test": 737
+  },
+  "split_label_counts": {
+    "train": {
+      "ham": 3227,
+      "spam": 458
+    },
+    "validation": {
+      "ham": 646,
+      "spam": 92
+    },
+    "test": {
+      "ham": 645,
+      "spam": 92
+    }
+  },
+  "exact_text_overlap": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "template_skeleton_overlap": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "output_sha256": {
+    "train": "fb9df2950c855d9facde81a46932c548b1ab37dc770a6f8d8ef413fa8346eb5d",
+    "validation": "907488dedcb0de6055ef26561074c60b9a0d555c806eb87178436e8e8b06e986",
+    "test": "382c403b0c5f3dd0747153f4fad91ed3147e6d07404742778666ba1ca3af616b",
+    "combined": "fc1d31044320d7fe0a64dbd43df3c403036364a925c19a7e8b72ea2b0fa48acf"
+  },
+  "freeze_audit": {
+    "protocol_document": "docs/EVALUATION_PROTOCOL.md",
+    "original_text_duplicate_groups": 281,
+    "normalized_text_duplicate_groups": 289,
+    "normalized_text_redundant_records": 414,
+    "conflicting_label_groups": 0
+  }
+}

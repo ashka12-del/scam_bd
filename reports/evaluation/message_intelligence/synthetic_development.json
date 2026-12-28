@@ -1,0 +1,427 @@
+{
+  "evaluation": "development_fixture",
+  "report_count": 40,
+  "fixture_sha256": {
+    "investigation_reports.json": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a",
+    "investigation_ground_truth.json": "0e2ef2a8660e7a8b0f0250465e437b90fbcdc92748f1ac9d3cb481adc56d987f"
+  },
+  "scope": "Original message text only. Ground truth and report context were not passed to the service.",
+  "annotation_policy": "Listed positives plus explicitly reviewed negative pairs; all other absent labels are unknown.",
+  "reviewed_controls": {
+    "categories": [
+      "SYNTH-023",
+      "SYNTH-024",
+      "SYNTH-027",
+      "SYNTH-028",
+      "SYNTH-029",
+      "SYNTH-030",
+      "SYNTH-031",
+      "SYNTH-032",
+      "SYNTH-033",
+      "SYNTH-039"
+    ],
+    "tactics": [
+      "SYNTH-023",
+      "SYNTH-024",
+      "SYNTH-027",
+      "SYNTH-029",
+      "SYNTH-030",
+      "SYNTH-031",
+      "SYNTH-032",
+      "SYNTH-033",
+      "SYNTH-039"
+    ]
+  },
+  "category_metrics": {
+    "per_label": {
+      "job_recruitment_scam": {
+        "true_positives": 2,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 2,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.5,
+        "f1_on_known_pairs": 0.6666666666666666,
+        "annotated_positive_support": 4,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      },
+      "lottery_prize_scam": {
+        "true_positives": 8,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 0,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0,
+        "annotated_positive_support": 8,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      },
+      "mobile_financial_scam": {
+        "true_positives": 5,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.625,
+        "f1_on_known_pairs": 0.7692307692307693,
+        "annotated_positive_support": 8,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      },
+      "online_shopping_scam": {
+        "true_positives": 4,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.4,
+        "f1_on_known_pairs": 0.5714285714285714,
+        "annotated_positive_support": 10,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      },
+      "sms_phishing": {
+        "true_positives": 3,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 0,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0,
+        "annotated_positive_support": 3,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      },
+      "social_media_impersonation": {
+        "true_positives": 2,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.4,
+        "f1_on_known_pairs": 0.5714285714285714,
+        "annotated_positive_support": 5,
+        "reviewed_negative_support": 10,
+        "unreviewed_predicted_pairs": 0
+      }
+    },
+    "micro_on_known_pairs": {
+      "true_positives": 24,
+      "false_positives_on_reviewed_pairs": 0,
+      "false_negatives": 14,
+      "precision_on_known_pairs": 1.0,
+      "recall_on_annotated_positives": 0.631578947368421,
+      "f1_on_known_pairs": 0.7741935483870968
+    },
+    "reviewed_negative_control_exact_match": {
+      "correct": 10,
+      "total": 10
+    },
+    "unreviewed_predicted_pairs": 0,
+    "missed_annotated_labels": [
+      {
+        "report_id": "SYNTH-015",
+        "label": "job_recruitment_scam"
+      },
+      {
+        "report_id": "SYNTH-016",
+        "label": "job_recruitment_scam"
+      },
+      {
+        "report_id": "SYNTH-022",
+        "label": "mobile_financial_scam"
+      },
+      {
+        "report_id": "SYNTH-025",
+        "label": "mobile_financial_scam"
+      },
+      {
+        "report_id": "SYNTH-040",
+        "label": "mobile_financial_scam"
+      },
+      {
+        "report_id": "SYNTH-019",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-020",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-021",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-026",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-037",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-038",
+        "label": "online_shopping_scam"
+      },
+      {
+        "report_id": "SYNTH-019",
+        "label": "social_media_impersonation"
+      },
+      {
+        "report_id": "SYNTH-020",
+        "label": "social_media_impersonation"
+      },
+      {
+        "report_id": "SYNTH-026",
+        "label": "social_media_impersonation"
+      }
+    ],
+    "false_positives": [],
+    "unreviewed_predictions": []
+  },
+  "tactic_metrics": {
+    "per_label": {
+      "advance_fee": {
+        "true_positives": 16,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.7272727272727273,
+        "f1_on_known_pairs": 0.8421052631578947,
+        "annotated_positive_support": 22,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 0
+      },
+      "authority_impersonation": {
+        "true_positives": 4,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 0,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0,
+        "annotated_positive_support": 4,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 1
+      },
+      "credential_harvesting": {
+        "true_positives": 3,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 1,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.75,
+        "f1_on_known_pairs": 0.8571428571428571,
+        "annotated_positive_support": 4,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 0
+      },
+      "fear_or_threat": {
+        "true_positives": 0,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 0,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null,
+        "annotated_positive_support": 0,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 2
+      },
+      "reward_lure": {
+        "true_positives": 8,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.7272727272727273,
+        "f1_on_known_pairs": 0.8421052631578947,
+        "annotated_positive_support": 11,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 0
+      },
+      "time_pressure": {
+        "true_positives": 0,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 0,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null,
+        "annotated_positive_support": 0,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 1
+      },
+      "urgency": {
+        "true_positives": 10,
+        "false_positives_on_reviewed_pairs": 0,
+        "false_negatives": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.7692307692307693,
+        "f1_on_known_pairs": 0.8695652173913043,
+        "annotated_positive_support": 13,
+        "reviewed_negative_support": 9,
+        "unreviewed_predicted_pairs": 0
+      }
+    },
+    "micro_on_known_pairs": {
+      "true_positives": 41,
+      "false_positives_on_reviewed_pairs": 0,
+      "false_negatives": 13,
+      "precision_on_known_pairs": 1.0,
+      "recall_on_annotated_positives": 0.7592592592592593,
+      "f1_on_known_pairs": 0.8631578947368421
+    },
+    "reviewed_negative_control_exact_match": {
+      "correct": 9,
+      "total": 9
+    },
+    "unreviewed_predicted_pairs": 4,
+    "missed_annotated_labels": [
+      {
+        "report_id": "SYNTH-021",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-022",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-025",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-026",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-037",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-038",
+        "label": "advance_fee"
+      },
+      {
+        "report_id": "SYNTH-040",
+        "label": "credential_harvesting"
+      },
+      {
+        "report_id": "SYNTH-002",
+        "label": "reward_lure"
+      },
+      {
+        "report_id": "SYNTH-015",
+        "label": "reward_lure"
+      },
+      {
+        "report_id": "SYNTH-016",
+        "label": "reward_lure"
+      },
+      {
+        "report_id": "SYNTH-003",
+        "label": "urgency"
+      },
+      {
+        "report_id": "SYNTH-009",
+        "label": "urgency"
+      },
+      {
+        "report_id": "SYNTH-040",
+        "label": "urgency"
+      }
+    ],
+    "false_positives": [],
+    "unreviewed_predictions": [
+      {
+        "report_id": "SYNTH-025",
+        "label": "authority_impersonation"
+      },
+      {
+        "report_id": "SYNTH-007",
+        "label": "fear_or_threat"
+      },
+      {
+        "report_id": "SYNTH-008",
+        "label": "fear_or_threat"
+      },
+      {
+        "report_id": "SYNTH-007",
+        "label": "time_pressure"
+      }
+    ]
+  },
+  "unknown_categories": {
+    "actual_total": 20,
+    "expected_uncertain_cases": 6,
+    "expected_uncertain_returned_unknown": 6
+  },
+  "model_execution_only": {
+    "multilingual_ok": 40,
+    "english_requested": 23,
+    "english_ok": 23
+  },
+  "abstention_checks": {
+    "blank": "invalid",
+    "blank_model": "abstained",
+    "unsupported": "abstained",
+    "unsupported_model": "abstained"
+  },
+  "examples": {
+    "SYNTH-007": {
+      "status": "ok",
+      "script": "code_mixed_scripts",
+      "multilingual_label": "smish",
+      "english_label": null,
+      "categories": [
+        "mobile_financial_scam",
+        "sms_phishing"
+      ],
+      "category_status": "suggested",
+      "tactics": [
+        "authority_impersonation",
+        "fear_or_threat",
+        "otp_request",
+        "pin_request",
+        "time_pressure",
+        "urgency"
+      ],
+      "category_rules": [
+        "SC01",
+        "SC02"
+      ]
+    },
+    "SYNTH-029": {
+      "status": "ok",
+      "script": "latin_only",
+      "multilingual_label": "normal",
+      "english_label": "ham",
+      "categories": [],
+      "category_status": "unknown",
+      "tactics": [],
+      "category_rules": []
+    },
+    "SYNTH-038": {
+      "status": "ok",
+      "script": "latin_only",
+      "multilingual_label": "smish",
+      "english_label": "ham",
+      "categories": [],
+      "category_status": "unknown",
+      "tactics": [],
+      "category_rules": []
+    },
+    "SYNTH-039": {
+      "status": "ok",
+      "script": "latin_only",
+      "multilingual_label": "smish",
+      "english_label": "spam",
+      "categories": [],
+      "category_status": "unknown",
+      "tactics": [],
+      "category_rules": []
+    }
+  },
+  "supplemental_fictional_stress_case": {
+    "id": "routine_refundable_shop_deposit",
+    "stipulated_context": "An ordinary, agreed refundable deposit from a legitimate fictional merchant.",
+    "category_labels": [
+      "online_shopping_scam"
+    ],
+    "tactic_labels": [
+      "advance_fee"
+    ],
+    "included_in_40_report_metrics": false
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "english_sms": {
+    "raw_count": 5574,
+    "processed_count": 5160,
+    "class_distribution": {
+      "ham": 4518,
+      "spam": 642
+    },
+    "imbalance_ratio_ham_to_spam": 7.04,
+    "length_summary": {
+      "count": 5160.0,
+      "mean": 79.06,
+      "std": 58.2,
+      "min": 2.0,
+      "25%": 36.0,
+      "50%": 61.0,
+      "75%": 118.0,
+      "max": 910.0
+    },
+    "url_pattern_count": 89,
+    "phone_pattern_count": 349,
+    "amount_pattern_count": 224,
+    "duplicates_removed": 414,
+    "split_counts": {
+      "train": 3685,
+      "validation": 738,
+      "test": 737
+    }
+  },
+  "bengali_sms": {
+    "raw_count": 7005,
+    "processed_count": 6996,
+    "class_distribution": {
+      "smish": 2806,
+      "normal": 2485,
+      "promo": 1705
+    },
+    "source_metadata_distribution": {
+      "Banglish": 1799,
+      "Bengali": 1787,
+      "English": 1734,
+      "CodeMix": 1676
+    },
+    "script_distribution": {
+      "latin_only": 3564,
+      "code_mixed_scripts": 2431,
+      "bengali_only": 1001
+    },
+    "class_by_source_metadata": {
+      "normal": {
+        "Banglish": 650,
+        "Bengali": 644,
+        "CodeMix": 590,
+        "English": 601
+      },
+      "promo": {
+        "Banglish": 443,
+        "Bengali": 437,
+        "CodeMix": 398,
+        "English": 427
+      },
+      "smish": {
+        "Banglish": 706,
+        "Bengali": 706,
+        "CodeMix": 688,
+        "English": 706
+      }
+    },
+    "length_summary": {
+      "count": 6996.0,
+      "mean": 88.71,
+      "std": 60.13,
+      "min": 3.0,
+      "25%": 55.0,
+      "50%": 76.0,
+      "75%": 106.0,
+      "max": 729.0
+    },
+    "split_counts": {
+      "train": 4894,
+      "validation": 701,
+      "test": 1401
+    },
+    "primary_template_disjoint_splits": {
+      "train": 4996,
+      "validation": 1000,
+      "test": 1000
+    },
+    "primary_template_group_overlap": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "exact_text_overlap": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "template_skeleton_overlap": {
+      "train_val_overlap": 37,
+      "train_test_overlap": 62,
+      "val_test_overlap": 17
+    }
+  },
+  "phiusiil": {
+    "raw_count": 235795,
+    "processed_count": 235370,
+    "class_distribution_encoded": {
+      "1": 134850,
+      "0": 100520
+    },
+    "url_length_summary": {
+      "count": 235370.0,
+      "mean": 35.34,
+      "std": 41.23,
+      "min": 14.0,
+      "25%": 24.0,
+      "50%": 28.0,
+      "75%": 35.0,
+      "max": 6097.0
+    },
+    "https_rate_overall": 0.7806,
+    "https_rate_by_label": {
+      "0": 0.4863,
+      "1": 1.0
+    },
+    "unique_hosts": 220077,
+    "unique_registered_domains": 175509,
+    "hosts_with_multiple_urls": 5256,
+    "duplicates_removed": 425,
+    "split_counts": {
+      "train": 170215,
+      "validation": 32227,
+      "test": 32928
+    },
+    "registered_domain_overlap": {
+      "train_val_domain_overlap": 0,
+      "train_test_domain_overlap": 0,
+      "val_test_domain_overlap": 0
+    },
+    "host_overlap": {
+      "train_val_host_overlap": 0,
+      "train_test_host_overlap": 0,
+      "val_test_host_overlap": 0
+    }
+  }
+}

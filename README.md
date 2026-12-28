@@ -1,0 +1,120 @@
+# ScamGraph BD
+
+**AI-Powered Scam Intelligence and Campaign Discovery Platform for Bangladesh**
+
+> *Detect suspicious content. Discover hidden connections. Investigate potential scam campaigns.*
+
+> **Project status:** Phases 5 and 6 are complete. Context-aware indicators and original evidence are available through a local SQLite submission and historical search service. The fictional demo is seeded separately. Phases 7 and 8 await approval.
+
+---
+
+## Problem Statement
+
+Digital users in Bangladesh face recurring scam risks across mobile financial services (MFS), messaging apps, social media, and the web, including:
+
+- Mobile financial service impersonation
+- Fake rewards and lottery messages
+- Fake job advertisements and advance-payment scams
+- Fake investment opportunities
+- Phishing websites and online shopping fraud
+- Social media impersonation
+
+Conventional detection tools often evaluate individual messages or URLs in isolation. ScamGraph BD is designed to investigate potential connections *across* reported incidents using shared indicators, similar message templates, historical reports, and graph analytics.
+
+---
+
+## Proposed Solution
+
+ScamGraph BD combines three levels of intelligence:
+
+1. **Detection:** Machine learning and NLP models analyze suspicious messages and URLs.
+2. **Discovery:** Indicator extraction, text similarity, clustering, and graph algorithms surface potentially related incidents and candidate scam campaigns.
+3. **Investigation:** An evidence-grounded, tool-calling AI assistant retrieves findings from investigation modules and presents structured summaries, uncertainty, and prevention guidance.
+
+---
+
+## Core Investigation Workflow
+
+```text
+User Submission
+  -> Input Validation
+  -> Text & URL Preprocessing
+  -> ML Analysis
+  -> Automatic Indicator Extraction
+  -> SQLite Persistence & Historical Lookup
+  -> Similarity Analysis
+  -> NetworkX Graph Construction
+  -> Possible Campaign Discovery
+  -> Evidence-Grounded AI Investigation
+  -> Streamlit Presentation
+```
+
+---
+
+## Planned Features
+
+1. **Intelligent Scam Submission and Evidence Management** — Validate and store suspicious messages, URLs, descriptions, platform metadata, optional screenshots, evidence provenance, and report review status.
+2. **Multilingual Scam Detection, Category Identification and Social Engineering Analysis** — Analyze English, Bangla, Banglish, and mixed-language messages (subject to verified dataset availability) with TF-IDF/ML models, contextual category rules, and social engineering tactic identification.
+3. **Hybrid URL Intelligence** — Passive URL parsing, lexical feature extraction, Random Forest classification, historical lookup, and optional threat-intelligence checks without visiting suspicious URLs.
+4. **Context-Aware Indicator Extraction, Intelligence Explorer and Pre-Payment Safety Checker** — Extract and normalize phone numbers, URLs, domains, emails, payment IDs, amounts, and claimed organizations with context-aware roles, independent indicator lookup, and pre-payment safety checks.
+5. **Scam Template, Similarity and Duplicate Discovery** — Identify duplicate and similar historical messages using TF-IDF cosine similarity, K-Means clustering, and optional multilingual embeddings.
+6. **Evidence-Aware Interactive Relationship Graph and Investigation Paths** — Dynamically link reports and extracted indicators using NetworkX and PyVis with weighted relationships and explainable direct/indirect investigation paths.
+7. **Temporal Scam Campaign and Emerging Pattern Discovery** — Surface candidate incident groups, temporal campaign trends, emerging reporting patterns, and key indicators using connected components, community detection, and centrality metrics.
+8. **Agentic AI Investigation Assistant** — Evidence-grounded tool-calling assistant with visible execution traces, grounded explanations, and uncertainty reporting.
+9. **Scam Intelligence Analytics Dashboard** — Interactive Plotly visualizations separating dataset statistics from application reports.
+10. **ML and Investigation Evaluation Laboratory** — Reproducible evaluation of classification, clustering, indicator extraction, and graph logic.
+11. **Explainable Scam Assessment, Investigation Reports and Prevention** — Clear separation of model predictions, extracted evidence, graph relationships, uncertainty, structured investigation reports, and practical prevention guidance.
+
+---
+
+## Proposed Technology Stack
+
+- **Core:** Python, Pandas, NumPy, Scikit-learn, Regex (`re`), `urllib.parse`, SQLite (`sqlite3`), NetworkX, PyVis, Streamlit, Plotly, Joblib, Git/GitHub.
+- **Optional (Pending Verification):** Sentence Transformers, PyTorch, LLM API with tool calling, external threat-intelligence APIs (URLhaus, PhishTank, RDAP), Screenshot OCR.
+- **Deferred (Post-Competition):** React, FastAPI, PostgreSQL, Neo4j, Docker, microservices.
+
+---
+
+## Course Alignment
+
+Developed for an AI and Data Science course competition, demonstrating Python programming, data preprocessing, EDA, statistical visualization, supervised and unsupervised ML, MLP, NLP, agentic AI, API integration, model evaluation, and MLOps fundamentals.
+
+---
+
+## Current Development Status
+
+- **Phases 0–2:** Environment setup, acquisition, preprocessing and evaluation partitioning are complete. See the [dataset datasheets](docs/DATASET_DATASHEETS.md) and [evaluation protocol](docs/EVALUATION_PROTOCOL.md).
+- **Phase 2.2:** The developer reviewed and approved the 40-report fictional investigation fixture and its separate ground truth.
+- **Phase 3.1:** English ham/spam baselines and eight fitted candidate pipelines are available locally. See the [message classification report](docs/MESSAGE_CLASSIFICATION.md).
+- **Phase 3.1.1:** All eight locked pipelines and both frozen baselines were evaluated on the English holdout. See the [held-out report](reports/evaluation/english_sms/test_evaluation.json).
+- **Phase 3.2:** The primary and corrected author-split multilingual comparisons used separate fitted pipelines. See the [multilingual classification report](docs/MULTILINGUAL_CLASSIFICATION.md).
+- **Phases 3.3–3.4:** The [unified message intelligence service](docs/MESSAGE_INTELLIGENCE.md) is available for local inference and reviewed synthetic development evaluation.
+- **Phase 4:** Both URL Random Forest variants, the HTTPS-only subset and the scheme-flip diagnostic were evaluated. See the [URL Intelligence report](docs/URL_INTELLIGENCE.md).
+- **Phases 5–6:** [Indicator extraction](docs/INDICATOR_EXTRACTION.md) and [evidence storage and lookup](docs/EVIDENCE_DATABASE.md) are available locally. The fictional demo contains 40 approved cases.
+- **Next:** Review the extraction and database checkpoint before approving Phases 7 and 8.
+
+---
+
+## Ethical and Technical Limitations
+
+- User-submitted reports are treated as **unverified allegations**, not confirmed criminal activity.
+- Shared indicators or semantic similarity do **not** prove common criminal ownership; candidate groupings represent *possible* campaigns only.
+- Submitted suspicious URLs are **never** automatically visited.
+- Spam classification and scam detection are distinct tasks; dataset limitations and local-language scarcity will be explicitly documented.
+- Synthetic test reports are clearly labeled and never presented as real Bangladesh scam statistics.
+- Personal information and credentials are protected and masked in demonstrations.
+
+---
+
+## Cross-Cutting Engineering Requirements
+
+ScamGraph BD's implementation is guided by documented engineering requirements (detailed in `MASTER_BRIEF.md` Section 18), including:
+- **MVP Prioritization:** Core end-to-end investigation pipeline prioritized ahead of optional extensions.
+- **Privacy & Governance:** Clear separation of `data_origin` and `verification_status`, identifier masking, dataset datasheets, and leakage-aware splits.
+- **Calibration & Guardrails:** Separation of raw model scores from calibrated probabilities, abstention on insufficient evidence, allowlisted tool calling, and deterministic offline fallbacks for demonstration reliability.
+
+---
+
+## Future Development Direction
+
+Post-competition directions include expanded Bangla/Banglish datasets, advanced multilingual Transformers, production databases (PostgreSQL, Neo4j), React/FastAPI architecture, Graph Neural Networks, temporal graph analytics, and privacy-preserving threat-intelligence sharing.

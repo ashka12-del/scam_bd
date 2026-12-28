@@ -1,0 +1,384 @@
+{
+  "protocol": "Phase 3.1.1 final held-out English SMS",
+  "selected_model": "nb_combined",
+  "selection": "Highest validation macro F1; exact ties use the reported row order.",
+  "seed": 42,
+  "numerical_threads": 1,
+  "label_mapping": {
+    "ham": "legitimate SMS",
+    "spam": "unsolicited SMS"
+  },
+  "confusion_matrix_order": [
+    "ham",
+    "spam"
+  ],
+  "validation_versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "dataset_version_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "partition_sha256": {
+    "train": "fb9df2950c855d9facde81a46932c548b1ab37dc770a6f8d8ef413fa8346eb5d",
+    "validation": "907488dedcb0de6055ef26561074c60b9a0d555c806eb87178436e8e8b06e986",
+    "test": "382c403b0c5f3dd0747153f4fad91ed3147e6d07404742778666ba1ca3af616b",
+    "combined": "fc1d31044320d7fe0a64dbd43df3c403036364a925c19a7e8b72ea2b0fa48acf"
+  },
+  "checked_file_sha256": {
+    "reports/evaluation/english_sms/validation.json": "c926055537256a2904e926456899674b087372569273a02b922e51abb62bc1a0",
+    "src/ml/message_baselines.py": "d5240a82e9b1afce1c37eab3fd06ddbd82acfd5ac1c7fa91473c20357a7acbd4",
+    "src/ml/text_features.py": "5982b2d7fc04af6853c1658de2ac2b98e23ff66471b62212a0a6a006d34fa422",
+    "src/preprocessing/text_preprocessing.py": "cd6be83f1ff2b84e07c96920be48fc99dcbb504039159c194dd6da514c1cc969"
+  },
+  "comparison": [
+    {
+      "name": "majority",
+      "constant_label": "ham"
+    },
+    {
+      "name": "keywords",
+      "keywords": [
+        "free",
+        "winner",
+        "claim",
+        "prize",
+        "cash",
+        "urgent",
+        "call now",
+        "text stop"
+      ],
+      "default_label": "ham"
+    },
+    {
+      "name": "nb_word",
+      "artifact": "models/english_sms/nb_word.joblib",
+      "artifact_sha256": "378a8ca20ca93a78e6db761822adda922ee6a5743f1c50e286336e071d6947b5",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "score_kind": "uncalibrated_spam_probability_output"
+    },
+    {
+      "name": "nb_char",
+      "artifact": "models/english_sms/nb_char.joblib",
+      "artifact_sha256": "1aeef6eb56e7ef0ab052a064168ee9b04f1722f1475206908e5876cd697be8d6",
+      "feature_set": "char",
+      "features": {
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "score_kind": "uncalibrated_spam_probability_output"
+    },
+    {
+      "name": "nb_combined",
+      "artifact": "models/english_sms/nb_combined.joblib",
+      "artifact_sha256": "04d2739cbdb57e2a8fd58e4d39041ce64c144facc6263eb53da7532c13197104",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "MultinomialNB",
+      "model_parameters": {
+        "alpha": 1,
+        "class_prior": null,
+        "fit_prior": true,
+        "force_alpha": true
+      },
+      "score_kind": "uncalibrated_spam_probability_output"
+    },
+    {
+      "name": "lr_word",
+      "artifact": "models/english_sms/lr_word.joblib",
+      "artifact_sha256": "297d64c0949c9dacfe9be41467594805b32d7c68d02d057307533f32008abda1",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1,
+        "alpha": 1,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "score_kind": "decision_margin"
+    },
+    {
+      "name": "lr_char",
+      "artifact": "models/english_sms/lr_char.joblib",
+      "artifact_sha256": "1e5170d844bab934b75e70140d582054fd69c5ec8da0d39d423d42761df352dc",
+      "feature_set": "char",
+      "features": {
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1,
+        "alpha": 1,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "score_kind": "decision_margin"
+    },
+    {
+      "name": "lr_combined",
+      "artifact": "models/english_sms/lr_combined.joblib",
+      "artifact_sha256": "11fcb30df4420f294188673f084071b000010613fa7f5bd39b34c62020b03516",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LogisticRegression",
+      "model_parameters": {
+        "C": 1,
+        "alpha": 1,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0,
+        "max_iter": 300,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "score_kind": "decision_margin"
+    },
+    {
+      "name": "svm_combined",
+      "artifact": "models/english_sms/svm_combined.joblib",
+      "artifact_sha256": "e3384780b686dd845338036ef2aa0cf387a43fc0977509b8c3c17df2a88672cb",
+      "feature_set": "combined",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        },
+        "char": {
+          "analyzer": "char",
+          "ngram_range": [
+            3,
+            5
+          ],
+          "min_df": 2,
+          "max_features": 12000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": null,
+          "vocabulary_size": 12000
+        }
+      },
+      "estimator": "LinearSVC",
+      "model_parameters": {
+        "C": 1,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "score_kind": "decision_margin"
+    },
+    {
+      "name": "mlp_word",
+      "artifact": "models/english_sms/mlp_word.joblib",
+      "artifact_sha256": "e2a94a1ca8c87a628b92ad39c5c77a1cc4fe4745f532390c64f5a5b7fb5caab0",
+      "feature_set": "word",
+      "features": {
+        "word": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "max_features": 8000,
+          "sublinear_tf": true,
+          "norm": "l2",
+          "token_pattern": "(?u)\\b\\w+\\b|[^\\w\\s]",
+          "vocabulary_size": 8000
+        }
+      },
+      "estimator": "MLPClassifier",
+      "model_parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": "auto",
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-8,
+        "hidden_layer_sizes": [
+          24
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 20,
+        "momentum": 0.9,
+        "n_iter_no_change": 10,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "score_kind": "uncalibrated_spam_probability_output"
+    }
+  ]
+}

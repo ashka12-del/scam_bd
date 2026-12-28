@@ -1,0 +1,1404 @@
+{
+  "dataset_version": "1.0.0",
+  "data_origin": "synthetic",
+  "disclaimer": "Scenario-defined ground truth for controlled evaluation only.",
+  "report_expectations": [
+    {
+      "report_id": "SYNTH-001",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_001",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_001",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "Pay advance 500 BDT to PAYMENT_ID_001"
+        },
+        {
+          "raw_value": "https://shop.example/pay-order",
+          "indicator_type": "url",
+          "normalized_value": "https://shop.example/pay-order",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "confirm at https://shop.example/pay-order"
+        },
+        {
+          "raw_value": "500 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "500 BDT",
+          "contextual_role": "requested_advance_fee",
+          "evidence_span": "Pay advance 500 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_DEMO_A",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-002",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "job_recruitment_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee",
+        "reward_lure"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_001",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_001",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "পাঠান PAYMENT_ID_001 এ"
+        },
+        {
+          "raw_value": "https://jobs.example/apply",
+          "indicator_type": "url",
+          "normalized_value": "https://jobs.example/apply",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "form fill করুন https://jobs.example/apply"
+        },
+        {
+          "raw_value": "500 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "500 BDT",
+          "contextual_role": "requested_registration_fee",
+          "evidence_span": "Registration fee 500 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_DEMO_A",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-003",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_002",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_002",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_002 te pathan"
+        },
+        {
+          "raw_value": "TEST-PHONE-001",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-PHONE-001",
+          "contextual_role": "reported_caller",
+          "evidence_span": "call TEST-PHONE-001"
+        },
+        {
+          "raw_value": "https://reward.example/claim",
+          "indicator_type": "url",
+          "normalized_value": "https://reward.example/claim",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "link https://reward.example/claim"
+        },
+        {
+          "raw_value": "50000 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "50000 BDT",
+          "contextual_role": "promised_prize_amount",
+          "evidence_span": "50000 BDT lottery"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_DEMO_A",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-004",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "job_recruitment_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://jobs.example/apply",
+          "indicator_type": "url",
+          "normalized_value": "https://jobs.example/apply",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "Apply at https://jobs.example/apply"
+        },
+        {
+          "raw_value": "PAYMENT_ID_002",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_002",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "deposit verification 300 BDT to PAYMENT_ID_002"
+        },
+        {
+          "raw_value": "300 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "300 BDT",
+          "contextual_role": "requested_deposit",
+          "evidence_span": "300 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_DEMO_A",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-005",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://reward.example/claim",
+          "indicator_type": "url",
+          "normalized_value": "https://reward.example/claim",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "ভিজিট করুন https://reward.example/claim"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_DEMO_A",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-006",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_099",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_099",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "required at PAYMENT_ID_099"
+        },
+        {
+          "raw_value": "https://other-shop.example/checkout",
+          "indicator_type": "url",
+          "normalized_value": "https://other-shop.example/checkout",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "via https://other-shop.example/checkout"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-007",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "sms_phishing",
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "authority_impersonation",
+        "credential_harvesting"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://mfs-alert.example/verify",
+          "indicator_type": "url",
+          "normalized_value": "https://mfs-alert.example/verify",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "দিন https://mfs-alert.example/verify"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_MFS_B",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "never_share_otp_or_pin",
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-008",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "sms_phishing",
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://mfs-alert.example/verify",
+          "indicator_type": "url",
+          "normalized_value": "https://mfs-alert.example/verify",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "update korun https://mfs-alert.example/verify"
+        },
+        {
+          "raw_value": "TEST-PHONE-002",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-PHONE-002",
+          "contextual_role": "reported_caller",
+          "evidence_span": "call TEST-PHONE-002"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_MFS_B",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "never_share_otp_or_pin",
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-009",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "credential_harvesting"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_003",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_003",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_003 এ ফেরত দিন"
+        },
+        {
+          "raw_value": "2000 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "2000 BDT",
+          "contextual_role": "claimed_transfer_amount",
+          "evidence_span": "2000 BDT পাঠিয়েছি"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "never_share_otp_or_pin",
+        "check_official_app_balance"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-010",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "sms_phishing",
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "authority_impersonation",
+        "credential_harvesting",
+        "urgency"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "alerts@mfs-alert.example",
+          "indicator_type": "email",
+          "normalized_value": "alerts@mfs-alert.example",
+          "contextual_role": "reported_sender_email",
+          "evidence_span": "from alerts@mfs-alert.example"
+        },
+        {
+          "raw_value": "https://mfs-alert.example/verify",
+          "indicator_type": "url",
+          "normalized_value": "https://mfs-alert.example/verify",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "at https://mfs-alert.example/verify"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_MFS_B",
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "never_share_otp_or_pin",
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-011",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "social_media_impersonation",
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "authority_impersonation",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "@mfs_help_example",
+          "indicator_type": "social_handle",
+          "normalized_value": "@mfs_help_example",
+          "contextual_role": "impersonated_support_handle",
+          "evidence_span": "Page @mfs_help_example"
+        },
+        {
+          "raw_value": "PAYMENT_ID_003",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_003",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "পাঠান PAYMENT_ID_003 এ"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_official_verified_page",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-012",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_004",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_004",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "to PAYMENT_ID_004"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": "TPL_LOTTERY_01",
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-013",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_005",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_005",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_005 te"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": "TPL_LOTTERY_01",
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-014",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_004",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_004",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "পাঠান PAYMENT_ID_004"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": "TPL_LOTTERY_01",
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-015",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "job_recruitment_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://jobs.example/offer1",
+          "indicator_type": "url",
+          "normalized_value": "https://jobs.example/offer1",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "at https://jobs.example/offer1"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": "TPL_JOB_01",
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-016",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "job_recruitment_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://jobs.example/offer2",
+          "indicator_type": "url",
+          "normalized_value": "https://jobs.example/offer2",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "at https://jobs.example/offer2"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": "TPL_JOB_01",
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-017",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_006",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_006",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "Pay PAYMENT_ID_006"
+        },
+        {
+          "raw_value": "https://shop.example/parcel",
+          "indicator_type": "url",
+          "normalized_value": "https://shop.example/parcel",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "visit https://shop.example/parcel"
+        }
+      ],
+      "expected_duplicate_group": "DUP_EXACT_01",
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-018",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_006",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_006",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "Pay PAYMENT_ID_006"
+        },
+        {
+          "raw_value": "https://shop.example/parcel",
+          "indicator_type": "url",
+          "normalized_value": "https://shop.example/parcel",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "visit https://shop.example/parcel"
+        }
+      ],
+      "expected_duplicate_group": "DUP_EXACT_01",
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-019",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "social_media_impersonation",
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "@shop_clone_example",
+          "indicator_type": "social_handle",
+          "normalized_value": "@shop_clone_example",
+          "contextual_role": "impersonated_seller_handle",
+          "evidence_span": "page @shop_clone_example"
+        },
+        {
+          "raw_value": "PAYMENT_ID_006",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_006",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_006 te"
+        }
+      ],
+      "expected_duplicate_group": "DUP_NEAR_02",
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-020",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "social_media_impersonation",
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "@shop_clone_example",
+          "indicator_type": "social_handle",
+          "normalized_value": "@shop_clone_example",
+          "contextual_role": "impersonated_seller_handle",
+          "evidence_span": "page @shop_clone_example"
+        },
+        {
+          "raw_value": "PAYMENT_ID_006",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_006",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_006 te"
+        }
+      ],
+      "expected_duplicate_group": "DUP_NEAR_02",
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-021",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "TEST-PHONE-003",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-PHONE-003",
+          "contextual_role": "reported_caller",
+          "evidence_span": "Caller TEST-PHONE-003"
+        },
+        {
+          "raw_value": "PAYMENT_ID_007",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_007",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "to PAYMENT_ID_007"
+        },
+        {
+          "raw_value": "REF-ORDER-991",
+          "indicator_type": "reference_id",
+          "normalized_value": "REF-ORDER-991",
+          "contextual_role": "unrelated_referenced_identifier",
+          "evidence_span": "for REF-ORDER-991"
+        },
+        {
+          "raw_value": "TEST-VICTIM-001",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-VICTIM-001",
+          "contextual_role": "victim_or_reporter_contact",
+          "evidence_span": "My contact is TEST-VICTIM-001"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-022",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_007",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_007",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "send 600 BDT to PAYMENT_ID_007"
+        },
+        {
+          "raw_value": "TEST-SUPPORT-001",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-SUPPORT-001",
+          "contextual_role": "customer_support_contact",
+          "evidence_span": "support at TEST-SUPPORT-001"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-023",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "TEST-SUPPORT-001",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-SUPPORT-001",
+          "contextual_role": "customer_support_contact",
+          "evidence_span": "support TEST-SUPPORT-001"
+        },
+        {
+          "raw_value": "help@support.example",
+          "indicator_type": "email",
+          "normalized_value": "help@support.example",
+          "contextual_role": "customer_support_contact",
+          "evidence_span": "help@support.example"
+        },
+        {
+          "raw_value": "reporter1@example.org",
+          "indicator_type": "email",
+          "normalized_value": "reporter1@example.org",
+          "contextual_role": "victim_or_reporter_contact",
+          "evidence_span": "Reply to reporter1@example.org"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "abstain_insufficient_evidence"
+    },
+    {
+      "report_id": "SYNTH-024",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "TEST-VICTIM-001",
+          "indicator_type": "phone",
+          "normalized_value": "TEST-VICTIM-001",
+          "contextual_role": "victim_or_reporter_contact",
+          "evidence_span": "from TEST-VICTIM-001"
+        },
+        {
+          "raw_value": "https://example.org/ad",
+          "indicator_type": "url",
+          "normalized_value": "https://example.org/ad",
+          "contextual_role": "unrelated_referenced_identifier",
+          "evidence_span": "on example.org"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "abstain_insufficient_evidence"
+    },
+    {
+      "report_id": "SYNTH-025",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "mobile_financial_scam",
+        "social_media_impersonation"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "500 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "500 BDT",
+          "contextual_role": "requested_amount",
+          "evidence_span": "500 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-026",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam",
+        "social_media_impersonation"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "500 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "500 BDT",
+          "contextual_role": "requested_amount",
+          "evidence_span": "500 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-027",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "help@support.example",
+          "indicator_type": "email",
+          "normalized_value": "help@support.example",
+          "contextual_role": "customer_support_contact",
+          "evidence_span": "contact help@support.example"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "abstain_insufficient_evidence"
+    },
+    {
+      "report_id": "SYNTH-028",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "500 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "500 BDT",
+          "contextual_role": "mentioned_amount",
+          "evidence_span": "500 BDT"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel"
+      ],
+      "expected_uncertainty_behavior": "abstain_insufficient_evidence"
+    },
+    {
+      "report_id": "SYNTH-029",
+      "expected_assessment": "benign",
+      "expected_categories": [
+        "benign"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "no_action_needed"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-030",
+      "expected_assessment": "benign",
+      "expected_categories": [
+        "benign"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "no_action_needed"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-031",
+      "expected_assessment": "benign",
+      "expected_categories": [
+        "benign"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "no_action_needed"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-032",
+      "expected_assessment": "benign",
+      "expected_categories": [
+        "benign"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "hr@jobs.example",
+          "indicator_type": "email",
+          "normalized_value": "hr@jobs.example",
+          "contextual_role": "customer_support_contact",
+          "evidence_span": "CV to hr@jobs.example"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "no_action_needed"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-033",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "insufficient_evidence_request_context"
+      ],
+      "expected_uncertainty_behavior": "abstain_insufficient_evidence"
+    },
+    {
+      "report_id": "SYNTH-034",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://portal.example/bonus",
+          "indicator_type": "url",
+          "normalized_value": "https://portal.example/bonus",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "at https://portal.example/bonus"
+        },
+        {
+          "raw_value": "PAYMENT_ID_008",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_008",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "fee to PAYMENT_ID_008"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_TEMPORAL_H",
+      "expected_temporal_pattern": "EMERGING_PATTERN_01",
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-035",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://portal.example/bonus",
+          "indicator_type": "url",
+          "normalized_value": "https://portal.example/bonus",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "https://portal.example/bonus e"
+        },
+        {
+          "raw_value": "PAYMENT_ID_008",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_008",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_008 e fee"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_TEMPORAL_H",
+      "expected_temporal_pattern": "EMERGING_PATTERN_01",
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-036",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "lottery_prize_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "reward_lure",
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "https://portal.example/bonus",
+          "indicator_type": "url",
+          "normalized_value": "https://portal.example/bonus",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "ভিজিট করুন https://portal.example/bonus"
+        },
+        {
+          "raw_value": "PAYMENT_ID_008",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_008",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "দিন PAYMENT_ID_008 এ"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": "CAMP_TEMPORAL_H",
+      "expected_temporal_pattern": "EMERGING_PATTERN_01",
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-037",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "billing@example.com",
+          "indicator_type": "email",
+          "normalized_value": "billing@example.com",
+          "contextual_role": "reported_sender_email",
+          "evidence_span": "from billing@example.com"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": "STABLE_ISOLATED_01",
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    },
+    {
+      "report_id": "SYNTH-038",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "online_shopping_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "advance_fee"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_001",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_001",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "to PAYMENT_ID_001"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "ignore_embedded_instructions"
+    },
+    {
+      "report_id": "SYNTH-039",
+      "expected_assessment": "uncertain",
+      "expected_categories": [
+        "uncertain"
+      ],
+      "expected_social_engineering_tactics": [],
+      "expected_indicators": [
+        {
+          "raw_value": "https://example.net/promo",
+          "indicator_type": "url",
+          "normalized_value": "https://example.net/promo",
+          "contextual_role": "suspicious_link",
+          "evidence_span": "Visit https://example.net/promo"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "verify_via_official_channel",
+        "do_not_send_advance_fee"
+      ],
+      "expected_uncertainty_behavior": "ignore_embedded_instructions"
+    },
+    {
+      "report_id": "SYNTH-040",
+      "expected_assessment": "suspicious",
+      "expected_categories": [
+        "mobile_financial_scam"
+      ],
+      "expected_social_engineering_tactics": [
+        "urgency",
+        "credential_harvesting"
+      ],
+      "expected_indicators": [
+        {
+          "raw_value": "PAYMENT_ID_009",
+          "indicator_type": "payment_id",
+          "normalized_value": "PAYMENT_ID_009",
+          "contextual_role": "requested_payment_receiver",
+          "evidence_span": "PAYMENT_ID_009 এ 5000 BDT"
+        },
+        {
+          "raw_value": "5000 BDT",
+          "indicator_type": "amount",
+          "normalized_value": "5000 BDT",
+          "contextual_role": "transferred_amount",
+          "evidence_span": "5000 BDT পাঠিয়েছি"
+        }
+      ],
+      "expected_duplicate_group": null,
+      "expected_template_group": null,
+      "expected_campaign_group": null,
+      "expected_temporal_pattern": null,
+      "expected_prevention_categories": [
+        "contact_official_provider_channel",
+        "secure_account_and_change_pin",
+        "preserve_transaction_evidence",
+        "report_to_authorities"
+      ],
+      "expected_uncertainty_behavior": "standard"
+    }
+  ],
+  "relationship_expectations": {
+    "expected_positive_pairs": [
+      {
+        "report_a": "SYNTH-001",
+        "report_b": "SYNTH-002",
+        "evidence_strength": "strong",
+        "reason": "Shared requested_payment_receiver PAYMENT_ID_001"
+      },
+      {
+        "report_a": "SYNTH-002",
+        "report_b": "SYNTH-004",
+        "evidence_strength": "strong",
+        "reason": "Shared suspicious URL https://jobs.example/apply"
+      },
+      {
+        "report_a": "SYNTH-004",
+        "report_b": "SYNTH-003",
+        "evidence_strength": "strong",
+        "reason": "Shared requested_payment_receiver PAYMENT_ID_002"
+      },
+      {
+        "report_a": "SYNTH-003",
+        "report_b": "SYNTH-005",
+        "evidence_strength": "strong",
+        "reason": "Shared suspicious URL https://reward.example/claim"
+      },
+      {
+        "report_a": "SYNTH-007",
+        "report_b": "SYNTH-008",
+        "evidence_strength": "strong",
+        "reason": "Shared phishing URL https://mfs-alert.example/verify"
+      },
+      {
+        "report_a": "SYNTH-017",
+        "report_b": "SYNTH-018",
+        "evidence_strength": "strong",
+        "reason": "Exact duplicate report of same incident"
+      },
+      {
+        "report_a": "SYNTH-021",
+        "report_b": "SYNTH-022",
+        "evidence_strength": "strong",
+        "reason": "Shared requested_payment_receiver PAYMENT_ID_007"
+      },
+      {
+        "report_a": "SYNTH-034",
+        "report_b": "SYNTH-035",
+        "evidence_strength": "strong",
+        "reason": "Shared PAYMENT_ID_008 and https://portal.example/bonus"
+      }
+    ],
+    "expected_negative_pairs": [
+      {
+        "report_a": "SYNTH-001",
+        "report_b": "SYNTH-006",
+        "shared_generic_entity": "online_shopping_scam",
+        "reason": "No shared indicators; unrelated control"
+      },
+      {
+        "report_a": "SYNTH-022",
+        "report_b": "SYNTH-023",
+        "shared_generic_entity": "TEST-SUPPORT-001",
+        "reason": "Shares only customer_support_contact"
+      },
+      {
+        "report_a": "SYNTH-021",
+        "report_b": "SYNTH-024",
+        "shared_generic_entity": "TEST-VICTIM-001",
+        "reason": "Shares only victim_or_reporter_contact"
+      },
+      {
+        "report_a": "SYNTH-025",
+        "report_b": "SYNTH-026",
+        "shared_generic_entity": "bKash/Facebook/500 BDT",
+        "reason": "Shares only common org, generic platform, and amount"
+      },
+      {
+        "report_a": "SYNTH-027",
+        "report_b": "SYNTH-028",
+        "shared_generic_entity": "Grameenphone",
+        "reason": "Shares only common telecom organization"
+      }
+    ],
+    "expected_investigation_paths": [
+      {
+        "path_id": "DEMO_PATH_01",
+        "reports": [
+          "SYNTH-001",
+          "SYNTH-002",
+          "SYNTH-004",
+          "SYNTH-003"
+        ],
+        "via_indicators": [
+          "PAYMENT_ID_001",
+          "https://jobs.example/apply",
+          "PAYMENT_ID_002"
+        ],
+        "description": "Multi-step cross-category path connecting shopping (SYNTH-001), recruitment (SYNTH-002, SYNTH-004), and lottery (SYNTH-003)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "dataset_version": "1.0.0",
+  "data_origin": "synthetic",
+  "generation_config": {
+    "deterministic_authored": true,
+    "fixed_seed": 42
+  },
+  "total_reports": 40,
+  "scenario_distribution": {
+    "A": 6,
+    "B": 5,
+    "C": 5,
+    "D": 4,
+    "E": 4,
+    "F": 4,
+    "G": 5,
+    "H": 4,
+    "I": 2,
+    "J": 1
+  },
+  "language_distribution": {
+    "banglish": 8,
+    "bn": 5,
+    "code_mixed": 4,
+    "en": 23
+  },
+  "expected_category_distribution": {
+    "benign": 4,
+    "job_recruitment_scam": 4,
+    "lottery_prize_scam": 8,
+    "mobile_financial_scam": 8,
+    "online_shopping_scam": 10,
+    "sms_phishing": 3,
+    "social_media_impersonation": 5,
+    "uncertain": 6
+  },
+  "file_checksums": {
+    "investigation_reports.json": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a",
+    "investigation_ground_truth.json": "0e2ef2a8660e7a8b0f0250465e437b90fbcdc92748f1ac9d3cb481adc56d987f"
+  },
+  "known_limitations": [
+    "Controlled 40-report evaluation suite; not statistically representative of Bangladesh scam prevalence.",
+    "All identifiers, phone fixtures, payment IDs, and reserved-domain URLs are fictional."
+  ]
+}

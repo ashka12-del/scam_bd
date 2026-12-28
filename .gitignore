@@ -1,0 +1,97 @@
+# ================================
+# Python & Virtual Environments
+# ================================
+.venv/
+venv/
+env/
+ENV/
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ================================
+# Testing & Notebooks
+# ================================
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ================================
+# Environment & Credentials
+# ================================
+# Ignore real environment files containing API keys or secrets,
+# but keep .env.example tracked as a safe template.
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ================================
+# Local SQLite Databases
+# ================================
+# Ignore local database files and SQLite transaction logs.
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# ================================
+# Datasets & Private Reports
+# ================================
+# Ignore raw and processed dataset payloads (large or licensed data),
+# while keeping provenance documentation (*.md) trackable.
+data/raw/*
+!data/raw/*.md
+data/processed/*
+!data/processed/*.md
+
+# Ignore private incident reports, but allow safe synthetic test fixtures
+# in data/synthetic/ to remain tracked.
+data/private/
+reports/private/
+*.private.*
+
+# ================================
+# Generated Models & Outputs
+# ================================
+# Ignore serialized model binaries while allowing metadata/docs if needed.
+models/**/*.joblib
+models/*.pkl
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.bin
+
+# Ignore generated investigation exports (HTML graphs, PDFs, etc.),
+# while keeping non-sensitive evaluation summaries trackable.
+reports/investigations/
+reports/exports/
+reports/*.html
+reports/*.pdf
+
+# ================================
+# Temporary & OS Files
+# ================================
+*.tmp
+*.temp
+*.log
+*.bak
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini

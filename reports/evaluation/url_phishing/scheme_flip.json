@@ -1,0 +1,50 @@
+{
+  "eligible": 32928,
+  "test_total": 32928,
+  "excluded_no_http_scheme": 0,
+  "excluded_explicit_scheme_parse_failures": 0,
+  "http_to_https": 8078,
+  "https_to_http": 24850,
+  "flipped_parse_failures_by_reason": {},
+  "scheme_independent_differing_feature_rows": 0,
+  "no_scheme_invariant": true,
+  "results": {
+    "majority": {
+      "prediction_flip_count": 0,
+      "prediction_flip_rate": 0.0,
+      "phishing_score_before_mean": null,
+      "phishing_score_after_mean": null,
+      "mean_phishing_score_change": null,
+      "mean_absolute_phishing_score_change": null,
+      "max_absolute_phishing_score_change": null
+    },
+    "https_rule": {
+      "prediction_flip_count": 32928,
+      "prediction_flip_rate": 1.0,
+      "phishing_score_before_mean": null,
+      "phishing_score_after_mean": null,
+      "mean_phishing_score_change": null,
+      "mean_absolute_phishing_score_change": null,
+      "max_absolute_phishing_score_change": null
+    },
+    "rf_no_scheme": {
+      "prediction_flip_count": 0,
+      "prediction_flip_rate": 0.0,
+      "phishing_score_before_mean": 0.3834124421754999,
+      "phishing_score_after_mean": 0.3834124421754999,
+      "mean_phishing_score_change": 1.4536106094859105e-18,
+      "mean_absolute_phishing_score_change": 9.704083584637022e-18,
+      "max_absolute_phishing_score_change": 3.3306690738754696e-16
+    },
+    "rf_with_scheme": {
+      "prediction_flip_count": 25474,
+      "prediction_flip_rate": 0.7736273080660836,
+      "phishing_score_before_mean": 0.39071112293746857,
+      "phishing_score_after_mean": 0.8244351217885469,
+      "mean_phishing_score_change": 0.43372399885107843,
+      "mean_absolute_phishing_score_change": 0.7534750049296451,
+      "max_absolute_phishing_score_change": 0.9964006456811623
+    }
+  },
+  "interpretation": "Only the URL prefix was changed; the result is a sensitivity measurement, not relabeled URL evidence."
+}

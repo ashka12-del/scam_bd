@@ -1,0 +1,3 @@
+# Frozen experiment metadata verifies these files by their exact SHA-256 bytes.
+*.json -text
+*.py -text

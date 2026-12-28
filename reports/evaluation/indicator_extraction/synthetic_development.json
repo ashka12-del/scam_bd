@@ -1,0 +1,566 @@
+{
+  "evaluation": "synthetic_development_only",
+  "reports": 40,
+  "fixture_sha256": {
+    "reports": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a",
+    "ground_truth": "0e2ef2a8660e7a8b0f0250465e437b90fbcdc92748f1ac9d3cb481adc56d987f"
+  },
+  "annotation_policy": "Positive annotations and separately reviewed fixture negatives; other predictions unreviewed.",
+  "entity_raw_matching": {
+    "aggregate": {
+      "tp": 65,
+      "fp_reviewed": 0,
+      "fn_annotated": 0,
+      "unreviewed_predictions": 22,
+      "reviewed_negative_observations": 63,
+      "precision_on_known_pairs": 1.0,
+      "recall_on_annotated_positives": 1.0,
+      "f1_on_known_pairs": 1.0
+    },
+    "by_label": {
+      "amount": {
+        "tp": 9,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 22,
+        "reviewed_negative_observations": 0,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": null
+      },
+      "email": {
+        "tp": 6,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "hostname": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "payment_id": {
+        "tp": 21,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "phone": {
+        "tp": 7,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "reference_id": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "registered_domain": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "social_handle": {
+        "tp": 3,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "transaction_id": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "url": {
+        "tp": 18,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      }
+    },
+    "misses": [],
+    "reviewed_false_positives": [],
+    "unreviewed_by_label": {
+      "amount": 22
+    }
+  },
+  "normalized_matching": {
+    "aggregate": {
+      "tp": 65,
+      "fp_reviewed": 0,
+      "fn_annotated": 0,
+      "unreviewed_predictions": 42,
+      "reviewed_negative_observations": 63,
+      "precision_on_known_pairs": 1.0,
+      "recall_on_annotated_positives": 1.0,
+      "f1_on_known_pairs": 1.0
+    },
+    "by_label": {
+      "amount": {
+        "tp": 9,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 22,
+        "reviewed_negative_observations": 0,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": null
+      },
+      "email": {
+        "tp": 6,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "hostname": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 18,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "payment_id": {
+        "tp": 21,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "phone": {
+        "tp": 7,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "reference_id": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "registered_domain": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 2,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "social_handle": {
+        "tp": 3,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "transaction_id": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "url": {
+        "tp": 18,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 7,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      }
+    },
+    "misses": [],
+    "reviewed_false_positives": [],
+    "unreviewed_by_label": {
+      "amount": 22,
+      "hostname": 18,
+      "registered_domain": 2
+    }
+  },
+  "role_matching": {
+    "aggregate": {
+      "tp": 63,
+      "fp_reviewed": 0,
+      "fn_annotated": 2,
+      "unreviewed_predictions": 48,
+      "reviewed_negative_observations": 102,
+      "precision_on_known_pairs": 1.0,
+      "recall_on_annotated_positives": 0.9692307692307692,
+      "f1_on_known_pairs": 0.984375
+    },
+    "by_label": {
+      "claimed_transfer_amount": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "customer_support_contact": {
+        "tp": 5,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "impersonated_seller_handle": {
+        "tp": 2,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "impersonated_support_handle": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "mentioned_amount": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 8,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "promised_prize_amount": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 5,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "reported_caller": {
+        "tp": 3,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "reported_sender_email": {
+        "tp": 2,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "requested_advance_fee": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 5,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "requested_amount": {
+        "tp": 2,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 5,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "requested_deposit": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "requested_payment_receiver": {
+        "tp": 20,
+        "fp_reviewed": 0,
+        "fn_annotated": 1,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.9523809523809523,
+        "f1_on_known_pairs": 0.975609756097561
+      },
+      "requested_registration_fee": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "suspicious_link": {
+        "tp": 17,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "transferred_amount": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      },
+      "unknown": {
+        "tp": 0,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 25,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": null,
+        "recall_on_annotated_positives": null,
+        "f1_on_known_pairs": null
+      },
+      "unrelated_referenced_identifier": {
+        "tp": 1,
+        "fp_reviewed": 0,
+        "fn_annotated": 1,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 6,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 0.5,
+        "f1_on_known_pairs": 0.6666666666666666
+      },
+      "victim_or_reporter_contact": {
+        "tp": 3,
+        "fp_reviewed": 0,
+        "fn_annotated": 0,
+        "unreviewed_predictions": 0,
+        "reviewed_negative_observations": 3,
+        "precision_on_known_pairs": 1.0,
+        "recall_on_annotated_positives": 1.0,
+        "f1_on_known_pairs": 1.0
+      }
+    },
+    "misses": [
+      {
+        "report_id": "SYNTH-024",
+        "label": "unrelated_referenced_identifier"
+      },
+      {
+        "report_id": "SYNTH-040",
+        "label": "requested_payment_receiver"
+      }
+    ],
+    "reviewed_false_positives": [],
+    "unreviewed_by_label": {
+      "mentioned_amount": 8,
+      "promised_prize_amount": 5,
+      "requested_advance_fee": 5,
+      "requested_amount": 5,
+      "unknown": 25
+    }
+  },
+  "observed_occurrences": 152,
+  "round_trip_valid_spans": 152,
+  "unknown_role_occurrences": 65,
+  "literal_expected_span_anchors": 65,
+  "detected_literal_span_anchors": 64,
+  "reviewed_contact_negative_report_ids": [
+    "SYNTH-025",
+    "SYNTH-026",
+    "SYNTH-028",
+    "SYNTH-029",
+    "SYNTH-030",
+    "SYNTH-031",
+    "SYNTH-033"
+  ],
+  "role_negative_controls": [
+    {
+      "report_id": "SYNTH-021",
+      "indicator_type": "phone",
+      "expected_role": "victim_or_reporter_contact",
+      "roles_found": [
+        "victim_or_reporter_contact"
+      ],
+      "passed": true
+    },
+    {
+      "report_id": "SYNTH-022",
+      "indicator_type": "phone",
+      "expected_role": "customer_support_contact",
+      "roles_found": [
+        "customer_support_contact"
+      ],
+      "passed": true
+    },
+    {
+      "report_id": "SYNTH-023",
+      "indicator_type": "phone",
+      "expected_role": "customer_support_contact",
+      "roles_found": [
+        "customer_support_contact"
+      ],
+      "passed": true
+    },
+    {
+      "report_id": "SYNTH-023",
+      "indicator_type": "email",
+      "expected_role": "customer_support_contact",
+      "roles_found": [
+        "customer_support_contact"
+      ],
+      "passed": true
+    },
+    {
+      "report_id": "SYNTH-023",
+      "indicator_type": "email",
+      "expected_role": "victim_or_reporter_contact",
+      "roles_found": [
+        "victim_or_reporter_contact"
+      ],
+      "passed": true
+    },
+    {
+      "report_id": "SYNTH-024",
+      "indicator_type": "phone",
+      "expected_role": "victim_or_reporter_contact",
+      "roles_found": [
+        "victim_or_reporter_contact"
+      ],
+      "passed": true
+    }
+  ],
+  "expected_demo_path_pair_checks": [
+    {
+      "path_id": "DEMO_PATH_01",
+      "reports": [
+        "SYNTH-001",
+        "SYNTH-002"
+      ],
+      "indicator_type": "payment_id",
+      "synthetic_value": "PAYMENT_ID_001",
+      "extracted_on_both_sides": true,
+      "historical_lookup_returned_both": true
+    },
+    {
+      "path_id": "DEMO_PATH_01",
+      "reports": [
+        "SYNTH-002",
+        "SYNTH-004"
+      ],
+      "indicator_type": "url",
+      "synthetic_value": "https://jobs.example/apply",
+      "extracted_on_both_sides": true,
+      "historical_lookup_returned_both": true
+    },
+    {
+      "path_id": "DEMO_PATH_01",
+      "reports": [
+        "SYNTH-004",
+        "SYNTH-003"
+      ],
+      "indicator_type": "payment_id",
+      "synthetic_value": "PAYMENT_ID_002",
+      "extracted_on_both_sides": true,
+      "historical_lookup_returned_both": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""ScamGraph BD core package."""

@@ -1,0 +1,117 @@
+{
+  "dataset": "phiusiil_phishing_urls",
+  "label_mapping": {
+    "1": "legitimate",
+    "0": "phishing"
+  },
+  "matrix_label_order": [
+    1,
+    0
+  ],
+  "raw_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "partition_sha256": {
+    "train": "acc570bfc702330656829fc8a33ebe72523212c6704dfacd22becbe9ef5c42c5",
+    "validation": "67b79ecb6507a169ec1bf7d30bdc435e34b31d4f8d477281ad0fd744868b4c3c",
+    "test": "aad4dd59cf5fc9e5c2ce587809d23285b636028b0096df53ffe879936d236ee3"
+  },
+  "split_counts": {
+    "train": 170215,
+    "validation": 32227,
+    "test": 32928
+  },
+  "split_label_counts": {
+    "train": {
+      "0": 75684,
+      "1": 94531
+    },
+    "validation": {
+      "0": 12025,
+      "1": 20202
+    },
+    "test": {
+      "0": 12811,
+      "1": 20117
+    }
+  },
+  "feature_schema_sha256": "c38b0e030c8caf8a193b3f19ebf00618014335b53ffaaeb04f91b9865c2a8d01",
+  "seed": 42,
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "tldextract": "5.4.0",
+    "plotly": "7.3.0"
+  },
+  "selected_deployment": null,
+  "selection_rule": "One fixed parameter configuration per variant. Select the no-scheme variant only if its validation phishing F1 exceeds both frozen baselines and its validation MCC is positive. Otherwise abstain from deployment.",
+  "https_rule": "Literal HTTPS prefix => legitimate (1); missing or other scheme => phishing (0).",
+  "majority_label": 1,
+  "benchmark_treatment": "Keep every row; zero base values except parse_failed, preserve explicit scheme flags.",
+  "ap_convention": "Phishing positive; average precision is the protocol's PR-area summary.",
+  "validation_sha256": "cf8c7df530f79d12856c64a12fb1ca09071a2cf33ae28480c99dd6cadbee8d41",
+  "feature_definitions_sha256": "db3f983fbc9369460d04fb52eb449a7b1d5a9953e9e6d511c7767d24de8e6fd5",
+  "dataset_manifest_sha256": "102dcb77fd3056dcf7f761294c6a44c589e677efd3f5186da7d79240bffd0adb",
+  "feature_code_sha256": {
+    "src/ml/url_features.py": "3ca491c255f3f8f32d9ff13d07e211e8236108d8619de8bcbeba2c3bb23e14cf",
+    "src/preprocessing/url_dataset.py": "2df2c4ef07742141376a6f8357b9bac09aacde9b0ae6101454ca856873816ef2"
+  },
+  "models": {
+    "rf_no_scheme": {
+      "feature_count": 23,
+      "parameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": 0.65,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 48,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "artifact": "models/url_phishing/rf_no_scheme.joblib",
+      "artifact_sha256": "27861ad61611ed75a9eee2d294e97550b460cd23fde4f0d83d7b4cbf5966b9d9"
+    },
+    "rf_with_scheme": {
+      "feature_count": 25,
+      "parameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": 0.65,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 48,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "artifact": "models/url_phishing/rf_with_scheme.joblib",
+      "artifact_sha256": "0bf82a132d1d7eee670478372e51a292ca52cf44b46f8ffca74bf62c26cf54ed"
+    }
+  }
+}
