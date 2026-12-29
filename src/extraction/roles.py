@@ -2,7 +2,7 @@
 
 import re
 
-from src.extraction.normalization import PROVIDERS, SUPPORTED_PLATFORMS
+from src.extraction.normalization import AMOUNT_RE, BENGALI_DIGITS, PROVIDERS, SUPPORTED_PLATFORMS
 from src.preprocessing.text_preprocessing import normalize_text
 
 _BOUNDARY = re.compile(r"[!?।;\r\n]|\.(?=\s)")
@@ -11,10 +11,38 @@ _PAY = re.compile(
     r"refund|advance|paben)\b|পাঠান|পাঠাতে|ফেরত\s+দিন|জমা\s+দিন|ফি\s+দিন|টাকা\s+দিন|ফি",
 )
 _NO_PAYMENT = re.compile(
-    r"\b(?:no (?:registration |processing )?fee|do not (?:pay|send)|never (?:pay|send))\b"
+    r"\b(?:no (?:registration |processing )?fee|(?:do not|don['’]t|never)\s+(?:pay|send|transfer|deposit))\b"
     r"|টাকা\s+পাঠাবেন\s+না|ফি\s+(?:লাগবে|প্রয়োজন)\s+না",
 )
 _RECEIVER_AFTER = re.compile(r"^(?:(?:e|te|এ|তে)\s+)?(?:ফেরত\s+দিন|পাঠান|জমা\s+দিন|pathan|pathate|dite)\b")
+_CREDENTIAL = (
+    r"(?:otp(?:\s+code)?|pin|password|passcode|one[-\s]+time\s+(?:code|password)|verification\s+code"
+    r"|ওটিপি(?:টি)?|পিন(?:টি)?|ভেরিফিকেশন\s+কোড)(?:[-\s]+ta|টা)?"
+)
+_DESTINATION_WORD = (
+    r"to|at|with|via|on|this|the|our|official|mobile|phone|number(?:-e)?|account|wallet"
+    r"|agent(?:['’]s)?|b[\s-]?kash|nagad|rocket|এই|ei|e|te|নিচের|নম্বরে?|নাম্বারে?|nombor"
+)
+_LOCAL_SEND = r"পাঠান|পাঠাতে|pathan|pathate|দিন|din"
+_CREDENTIAL_DESTINATION_BEFORE = re.compile(
+    r"(?<![\w\u0980-\u09ff])" + _CREDENTIAL + r"(?![\w\u0980-\u09ff])"
+    r"(?:\s+(?:now|immediately|ekhoni|এখনই|দ্রুত))?"
+    r"(?:\s+(?:" + _LOCAL_SEND + r"))?"
+    r"(?:\s+(?:" + _DESTINATION_WORD + r")){0,8}"
+    r"(?:\s+(?:" + _LOCAL_SEND + r"))?\s*[:(]?\s*$",
+)
+_MONEY_DESTINATION_BEFORE = re.compile(
+    r"(?:\b(?:send|pay|transfer|deposit|pathan|pathate)\b|পাঠান|জমা\s+দিন)\s+"
+    r"(?:" + AMOUNT_RE.pattern + r"|\d[\d,.]*\s+taka)\s+(?:to|into|at|via|এই|ei)"
+    r"(?:\s+(?:" + _DESTINATION_WORD + r")){0,7}\s*[:(]?\s*$",
+    re.IGNORECASE,
+)
+_CREDENTIAL_DESTINATION_AFTER = re.compile(
+    r"^\s*(?:(?:to\s+)?(?:send|share|provide)\s+(?:(?:your|our|the)\s+)?" + _CREDENTIAL
+    + r"(?![\w\u0980-\u09ff])"
+    r"|(?:e|te|এ|তে|নম্বরে|number-e)?\s*(?:আপনার\s+|apnar\s+)?" + _CREDENTIAL
+    + r"\s+(?:" + _LOCAL_SEND + r")(?![\w\u0980-\u09ff]))",
+)
 _COMPLETED = re.compile(
     r"\b(?:already sent|i sent|i paid|already paid|transferred|was sent|pathiyechi|diyechi)\b"
     r"|পাঠিয়েছি|পাঠিয়েছি|পাঠিয়ে দিয়েছি|পাঠিয়ে দিয়েছি|দিয়ে দিয়েছি|দিয়ে দিয়েছি|ইতিমধ্যে",
@@ -96,6 +124,19 @@ def identify_role(kind: str, text: str, start: int, end: int) -> tuple[str, str,
             role, rule = "victim_or_reporter_contact", "CONTACT_REPORTER"
         elif _near_before(_SUPPORT, before) or (kind == "email" and re.match(r"help|support", text[start:end], re.I)):
             role, rule = "customer_support_contact", "CONTACT_SUPPORT"
+        elif kind != "email" and (
+            _CREDENTIAL_DESTINATION_BEFORE.search(before) or _CREDENTIAL_DESTINATION_AFTER.match(after)
+        ):
+            # A transfer already directed at this number survives a following credential request.
+            if (
+                _MONEY_DESTINATION_BEFORE.search(before.translate(BENGALI_DIGITS))
+                and not _NO_PAYMENT.search(before)
+                and not _COMPLETED.search(before)
+                and not _INCIDENTAL.search(context)
+            ):
+                role, rule = "requested_payment_receiver", "PAYMENT_DIRECTION"
+            else:
+                role, rule = "unknown", "CREDENTIAL_DESTINATION"
         elif kind == "phone" and _near_before(_CALLER, before, max_gap=12):
             role, rule = "reported_caller", "CONTACT_CALLER"
         elif _INCIDENTAL.search(context):

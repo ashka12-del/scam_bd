@@ -52,6 +52,49 @@ def test_payment_support_and_provider_are_contextual():
     assert bare["indicator_type"] == "phone" and bare["contextual_role"] == "unknown"
 
 
+@pytest.mark.parametrize("message", [
+    "Send your OTP to 01712345678.",
+    "Send your verification code immediately to this number: 01712345678.",
+    "Call 01712345678 to share your OTP.",
+    "আপনার ওটিপি 01712345678 নম্বরে পাঠান।",
+    "আপনার 01712345678 নম্বরে ওটিপি পাঠান।",
+    "Apnar OTP 01712345678 number-e pathan.",
+])
+def test_credential_destination_stays_a_phone_with_an_unclear_role(message):
+    rows = occurrences(extract_indicators(message))
+    assert [(row["indicator_type"], row["contextual_role"]) for row in rows] == [("phone", "unknown")]
+    assert message[rows[0]["start"]:rows[0]["end"]] == "01712345678"
+
+
+def test_payment_and_credential_destinations_in_the_same_message_stay_separate():
+    rows = occurrences(extract_indicators(
+        "Send your OTP to 01712345678 and send 500 BDT to 01812345678."
+    ))
+    by_raw = {row["raw_value"]: (row["indicator_type"], row["contextual_role"]) for row in rows}
+    assert by_raw["01712345678"] == ("phone", "unknown")
+    assert by_raw["01812345678"] == ("payment_id", "requested_payment_receiver")
+
+
+@pytest.mark.parametrize(("message", "kind", "role"), [
+    ("Send your OTP to our number 01712345678", "phone", "unknown"),
+    ("Send your OTP to bKash number 01712345678", "phone", "unknown"),
+    ("Send the OTP code to agent 01712345678", "phone", "unknown"),
+    ("Send your password to 01712345678", "phone", "unknown"),
+    ("apnar OTP ta 01712345678 e pathan", "phone", "unknown"),
+    ("Send 500 tk to 01712345678 share your OTP after payment", "payment_id", "requested_payment_receiver"),
+])
+def test_explicit_transfer_and_extended_credential_wording(message, kind, role):
+    destination = next(row for row in occurrences(extract_indicators(message))
+                       if row["raw_value"] == "01712345678")
+    assert (destination["indicator_type"], destination["contextual_role"]) == (kind, role)
+
+
+def test_payment_id_named_as_a_credential_destination_has_no_payment_role():
+    rows = occurrences(extract_indicators("Send your OTP to PAYMENT_ID_001.", synthetic_mode=True))
+    assert [(row["indicator_type"], row["contextual_role"]) for row in rows] == [("payment_id", "unknown")]
+    assert not occurrences(extract_indicators("Never share your OTP with anyone."))
+
+
 def test_transaction_sender_social_and_amount_across_sources():
     original = "Email from Notice@EXAMPLE.org. TrxID: AbC98765. Requested registration fee ১,২৫০.৫০ টাকা."
     description = "Facebook page @ExampleUser. Instagram profile @ExampleUser."

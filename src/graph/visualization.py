@@ -47,13 +47,31 @@ def report_aliases(graph: nx.Graph) -> dict:
     return {node: f"Report {index:02}" for index, node in enumerate(reports, 1)}
 
 
+def investigation_report_labels(graph: nx.Graph) -> dict:
+    """Use recognizable fictional references and workspace-wide aliases for other reports."""
+    labels = report_aliases(graph)
+    if graph.graph.get("data_origin") == "synthetic":
+        for node in labels:
+            reference = node[1]
+            if re.fullmatch(r"SYNTH-[0-9]{3}", reference):
+                labels[node] = reference
+            elif re.fullmatch(r"SYNTH-[0-9a-f]{32}", reference):
+                labels[node] = f"SYNTH-…{reference[-8:]}"
+    return labels
+
+
 def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = False,
-                      path: dict | None = None) -> str:
+                      path: dict | None = None, display_labels: dict | None = None,
+                      endpoints: tuple[str, str] | None = None) -> str:
     """Draw eligible evidence using display aliases rather than report IDs or values."""
     network = Network(height="680px", width="100%", cdn_resources="in_line")
     aliases = {}
     counts = {"report": 0, "indicator": 0}
-    labels = report_aliases(graph)
+    labels = report_aliases(graph) if display_labels is None else display_labels
+    markers = {}
+    if endpoints:
+        source, destination = endpoints
+        markers = {source: "From", destination: "To"} if source != destination else {source: "Selected"}
     selected = {frozenset(pair) for pair in highlighted_edges}
     visible = [
         (left, right, edge) for left, right, edge in graph.edges(data=True)
@@ -71,15 +89,22 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
         if is_report:
             label = labels[node]
             detail = _VERIFICATION.get(metadata.get("verification_status"), "Review status unavailable")
+            marker = markers.get(node[1])
+            if marker:
+                label = f"{marker}\n{label}"
+                detail = f"{marker} report · {detail}"
         else:
             label = f"{_TYPES.get(metadata['kind'], 'Indicator')} {counts[group]}"
             detail = "Masked indicator"
         fill, border = _PALETTE.get("report" if is_report else metadata["kind"], ("#2e2b40", "#bbabe2"))
+        if is_report and node[1] in markers:
+            fill, border = "#17473f", "#9ef2cd"
         network.add_node(alias, label=label, title=escape(detail), detail=detail,
                          shape="box" if is_report else "ellipse", borderWidth=2,
                          color={"background": fill, "border": border,
                                 "highlight": {"background": fill, "border": "#eef8ff"}},
-                         font={"color": "#f2f7ff", "size": 16, "face": "system-ui"}, margin=9)
+                         font={"color": "#f2f7ff", "size": 18 if display_labels is not None else 16,
+                               "face": "system-ui"}, margin=9)
     for left, right, edge in visible:
         roles = {
             _DISPLAY_ROLES.get(item["contextual_role"], "URL-backed domain observation")
@@ -112,6 +137,8 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
         "Solid lines are strong and dashed lines are weak.</p>"
     )
     compact_class = "compact" if compact else "standalone"
+    if compact and display_labels is not None:
+        compact_class += " investigation"
     steps = []
     if path and path["status"] == "ok":
         for step in path["hops"]:
@@ -155,6 +182,10 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
     .legend .weak::before {{ border-top-style: dashed; }}
     .inspector {{ border-left: 1px solid #26394c; padding: .76rem; color: #d9e6f1; background: #142131; overflow: auto; }}
     .compact .inspector {{ max-height: calc(100vh - 29px); box-sizing: border-box; }}
+    .investigation .workbench {{ box-sizing: border-box; height: 100vh; }}
+    .investigation .canvas {{ display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }}
+    .investigation #evidence-network {{ min-height: 0; height: 100%; }}
+    .investigation .inspector {{ min-height: 0; max-height: none; }}
     .inspector h2 {{ margin: 0 0 .64rem; font-size: .91rem; }}
     .inspector h3 {{ margin: 0 0 .3rem; font-size: .78rem; color: #9be7f5; }}
     .inspector p {{ margin: .28rem 0; font-size: .72rem; line-height: 1.45; overflow-wrap: anywhere; }}
@@ -166,6 +197,8 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
       .workbench {{ grid-template-columns: minmax(0, 1fr); }}
       .compact #evidence-network {{ height: 55vh; }}
       .compact .inspector {{ max-height: 28vh; border-top: 1px solid #26394c; }}
+      .investigation .workbench {{ grid-template-rows: minmax(0, 1fr) minmax(0, .44fr); }}
+      .investigation #evidence-network {{ height: 100%; }}
     }}
   </style>
 </head>
@@ -174,7 +207,8 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
   <div class="workbench">
     <div class="canvas">
       <div class="tools"><strong>Evidence network</strong>
-        <span>{counts["report"]} reports · {counts["indicator"]} indicators</span>
+        <span>{counts["report"]} report{"s" if counts["report"] != 1 else ""} ·
+          {counts["indicator"]} indicator{"s" if counts["indicator"] != 1 else ""}</span>
         <button id="fit" type="button">Fit graph</button>
         <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
         <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
@@ -198,10 +232,13 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
     const graph = JSON.parse(document.getElementById('graph-data').textContent);
     const nodes = new vis.DataSet(graph.nodes);
     const edges = new vis.DataSet(graph.edges);
-    const network = new vis.Network(document.getElementById('evidence-network'), {{
+    const canvas = document.getElementById('evidence-network');
+    const investigation = document.body.classList.contains('investigation');
+    const network = new vis.Network(canvas, {{
       nodes, edges
     }}, {{ layout: {{ randomSeed: 42 }}, interaction: {{ hover: true, keyboard: {{enabled: true, bindToWindow: false}} }},
-      physics: {{ stabilization: {{ iterations: 160, fit: true }} }} }});
+      physics: {{ stabilization: {{ iterations: 160, fit: true }},
+        ...(investigation ? {{ barnesHut: {{ springLength: 175, avoidOverlap: .7 }} }} : {{}}) }} }});
     const status = document.getElementById('selection');
     const back = document.getElementById('path-details');
     function append(parent, tag, value, className = '') {{
@@ -232,8 +269,21 @@ def render_graph_html(graph: nx.Graph, *, highlighted_edges=(), compact: bool = 
       ));
     }}
     showPath();
-    const fit = () => network.fit({{animation: false}});
-    network.once('stabilized', fit);
+    const fit = () => {{
+      if (nodes.length && canvas.clientWidth && canvas.clientHeight) network.fit({{animation: false}});
+    }};
+    if (investigation) {{
+      let fitFrame = 0;
+      const scheduleFit = () => {{
+        cancelAnimationFrame(fitFrame);
+        fitFrame = requestAnimationFrame(fit);
+      }};
+      new ResizeObserver(scheduleFit).observe(canvas);
+      network.once('stabilized', scheduleFit);
+      scheduleFit();
+    }} else {{
+      network.once('stabilized', fit);
+    }}
     document.getElementById('fit').addEventListener('click', fit);
     for (const [id, factor] of [['zoom-in', 1.25], ['zoom-out', .8]]) {{
       document.getElementById(id).addEventListener('click', () => network.moveTo({{

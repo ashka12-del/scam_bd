@@ -84,6 +84,15 @@
 
 ### Phase 11B — Competition Interface and Release Verification
 
+#### December 30 presentation corrections
+
+- Treat destinations for an OTP or another secret code as having an unclear role. An OTP destination alone cannot become a payment recipient or an eligible campaign link. Tests retain ordinary payment links and check messages that contain both kinds of request.
+- Use recognizable fictional report references with explicit **From** and **To** labels. The Streamlit graph resizes and fits the nodes, and the campaign timeline reserves space above the bars for its legend.
+- Prepared `data/demo/competition-2026-12-30.sqlite3` with 40 fictional reports, seven candidate groups, and eight of eight reviewed direct strong pairs. SQLite integrity passed, both approved classifiers loaded, and the three existing database checksums matched.
+- The focused evidence run passed 34 tests. The graph and Streamlit workflow run passed 13 tests, including saving one fictional report, finding its historical matches, and opening its investigation and campaign. See the [presentation checklist](docs/COMPETITION_DEMO_CHECKLIST.md).
+- The credential follow-up keeps an explicit money transfer linked to its destination when a request for a secret code follows. The six added cases cover payment precedence and broader English and Banglish credential wording. The focused run passed 35 tests. The full run passed 175 tests with four existing scikit-learn warnings. The optional React test module was skipped because FastAPI is absent from the Streamlit environment.
+- Reseeded the presentation database as `data/demo/competition-2026-12-30-reseeded.sqlite3`. SQLite integrity passed. The seed contains 40 fictional reports, 63 indicators, and seven candidate groups. It recovered all eight reviewed strong pairs, and none of the five negative controls had a strong path. The four existing database checksums matched.
+
 #### Visual redesign correction
 
 - Reworked the six Streamlit layouts around a 214-pixel desktop navigation rail, an origin-aware workspace header, compact metric cards, and direct handoffs between reports, lookup, the graph, and campaigns.

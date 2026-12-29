@@ -5,9 +5,10 @@ import re
 
 import networkx as nx
 
+from src.graph.campaigns import discover_campaigns
 from src.graph.evaluate_demo import evaluate_demo
 from src.graph.evidence_graph import build_evidence_graph, direct_relationships, explain_path, report_node
-from src.graph.visualization import render_graph_html, write_graph_html
+from src.graph.visualization import investigation_report_labels, render_graph_html, write_graph_html
 from src.services.report_service import submit_report
 from src.services.seed_demo import seed_demo_database
 from src.storage import open_database
@@ -43,6 +44,20 @@ def test_new_report_changes_rebuilt_graph_and_roles_are_required_on_both_sides(t
             assert evidence["contextual_role"] == "requested_payment_receiver"
             original = first if side["report_id"] == "SYNTH-ANCHOR" else "Please send a deposit to PAYMENT_ID_701."
             assert original[evidence["start_offset"]:evidence["end_offset"]] == "PAYMENT_ID_701"
+
+
+def test_otp_destinations_do_not_join_payment_reports_or_form_a_campaign(tmp_path):
+    with closing(open_database(tmp_path / "credential-destinations.sqlite3")) as db:
+        _submit(db, "OTP-A", "Send your OTP to 01712345678.")
+        _submit(db, "OTP-B", "Send your password to our bKash agent at 01712345678.")
+        _submit(db, "PAY-A", "Send 500 BDT to 01712345678 to send your OTP.")
+        _submit(db, "PAY-B", "Pay 300 BDT to 01712345678.")
+        graph = build_evidence_graph(db, data_origin="synthetic")
+    assert not direct_relationships(graph, "SYNTH-OTP-A", "SYNTH-OTP-B", include_weak=True)
+    assert explain_path(graph, "SYNTH-OTP-A", "SYNTH-PAY-A", include_weak=True)["status"] == "no_path"
+    payment_path = explain_path(graph, "SYNTH-PAY-A", "SYNTH-PAY-B")
+    assert (payment_path["relationship"], payment_path["strength"]) == ("direct", "strong")
+    assert [group["report_ids"] for group in discover_campaigns(graph)] == [["SYNTH-PAY-A", "SYNTH-PAY-B"]]
 
 
 def test_weighted_path_prefers_strong_indirect_over_weak_direct(tmp_path):
@@ -99,6 +114,11 @@ def test_offline_html_uses_aliases_and_does_not_emit_untrusted_markup(tmp_path):
     graph.nodes[report_node("SYNTH-PRIVATE-ID")]["verification_status"] = injected
     page = render_graph_html(graph)
     assert "sensitive.example.org" not in page and "SYNTH-PRIVATE-ID" not in page and injected not in page
+    investigation = render_graph_html(
+        graph, compact=True, display_labels=investigation_report_labels(graph),
+        endpoints=("SYNTH-PRIVATE-ID", "SYNTH-PRIVATE-ID"),
+    )
+    assert "SYNTH-PRIVATE-ID" not in investigation and injected not in investigation
     parser = ResourceTags()
     parser.feed(page)
     assert parser.external == []
@@ -111,6 +131,25 @@ def test_offline_html_uses_aliases_and_does_not_emit_untrusted_markup(tmp_path):
         assert "<" not in node["title"]
     path = write_graph_html(graph, tmp_path / "offline.html")
     assert path.read_text(encoding="utf-8") == page
+
+
+def test_investigation_labels_follow_selected_direction_instead_of_report_order(tmp_path):
+    with closing(open_database(tmp_path / "labels.sqlite3")) as db:
+        _submit(db, "001", "Pay a fee to PAYMENT_ID_701.")
+        _submit(db, "003", "Pay a fee to PAYMENT_ID_701.")
+        graph = build_evidence_graph(db, data_origin="synthetic")
+    source, destination = "SYNTH-003", "SYNTH-001"
+    page = render_graph_html(
+        graph, compact=True, display_labels=investigation_report_labels(graph),
+        endpoints=(source, destination), path=explain_path(graph, source, destination),
+    )
+    match = re.search(r'id="graph-data">([^<]+)<', page)
+    payload = json.loads(match[1])
+    assert {node["label"] for node in payload["nodes"] if node["id"].startswith("report-")} == {
+        "From\nSYNTH-003", "To\nSYNTH-001",
+    }
+    assert payload["steps"][0]["reports"] == [source, destination]
+    assert "PAYMENT_ID_701" not in page
 
 
 def test_approved_fixture_path_and_negative_controls(tmp_path):

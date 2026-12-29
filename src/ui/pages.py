@@ -12,7 +12,7 @@ from src.analysis.message_similarity import find_similar_reports
 from src.extraction.indicators import MAX_EVIDENCE_CHARS
 from src.graph.campaigns import discover_campaigns
 from src.graph.evidence_graph import build_evidence_graph, direct_relationships, explain_path, report_node
-from src.graph.visualization import render_graph_html, report_aliases
+from src.graph.visualization import investigation_report_labels, render_graph_html
 from src.investigation.assistant import investigate_report
 from src.ml.url_features import MAX_URL_CHARS
 from src.services.indicator_search import pre_payment_check, search_indicator
@@ -35,14 +35,18 @@ FICTIONAL_EXAMPLES = {
 }
 
 
-def chart(figure: go.Figure, *, height: int = 290, title: str | None = None) -> None:
+def chart(figure: go.Figure, *, height: int = 290, title: str | None = None,
+          legend_above: bool = False) -> None:
+    top_margin = 44 if legend_above else 42 if title else 18
     figure.update_layout(
-        title=title, height=height, margin=dict(l=16, r=18, t=42 if title else 18, b=25),
+        title=title, height=height, margin=dict(l=16, r=18, t=top_margin, b=25),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#D5E2EC", family="system-ui, Nirmala UI, sans-serif"),
         xaxis=dict(gridcolor="#2A3A48", automargin=True), yaxis=dict(gridcolor="#2A3A48", automargin=True),
         legend=dict(orientation="h", y=1.12),
     )
+    if legend_above:
+        figure.update_layout(legend=dict(y=1.03, yanchor="bottom", x=0, xanchor="left"))
     st.plotly_chart(figure, width="stretch", config={"displaylogo": False, "displayModeBar": False})
 
 
@@ -61,7 +65,7 @@ def _activity_lines(report_days: dict, incident_days: dict | None = None, *, hei
     figure.update_xaxes(title_text="Active days (UTC)", type="category", tickvals=dates,
                         ticktext=[date_label(day + "T00:00:00+00:00")[:11] for day in dates])
     figure.update_yaxes(title_text="Count", rangemode="tozero", dtick=1)
-    chart(figure, height=height)
+    chart(figure, height=height, legend_above=len(figure.data) > 1)
 
 
 def overview(connection, origin: str) -> None:
@@ -435,22 +439,27 @@ def investigation_graph(connection, origin: str) -> None:
     weak_key = f"{origin}_graph_weak"
     if weak_key not in st.session_state:
         st.session_state[weak_key] = remembered[2]
+    display_labels = investigation_report_labels(graph)
+
+    def display_report(report_id: str) -> str:
+        return display_labels[report_node(report_id)]
+
     fields = st.columns((1, 1, 0.8), gap="small", vertical_alignment="bottom")
     with fields[0]:
-        source = st.selectbox("From report", ids, key=f"{origin}_graph_from")
+        source = st.selectbox("From report", ids, key=f"{origin}_graph_from", format_func=display_report)
     with fields[1]:
-        end = st.selectbox("To report", ids, key=f"{origin}_graph_to")
+        end = st.selectbox("To report", ids, key=f"{origin}_graph_to", format_func=display_report)
     with fields[2]:
         include_weak = st.checkbox("Allow weak evidence in path", key=f"{origin}_graph_weak")
     st.session_state[context_key] = (source, end, include_weak)
     canvas, assistant = st.tabs(("Evidence graph", "Investigation report"))
     with canvas:
-        _graph_panel(graph, origin, source, end, include_weak)
+        _graph_panel(graph, origin, source, end, include_weak, display_labels)
     with assistant:
         _assistant_panel(connection, origin, source, end, include_weak)
 
 
-def _graph_panel(graph, origin: str, source: str, end: str, include_weak: bool) -> None:
+def _graph_panel(graph, origin: str, source: str, end: str, include_weak: bool, display_labels: dict) -> None:
     path = explain_path(graph, source, end, include_weak=include_weak)
     direct = direct_relationships(graph, source, end, include_weak=include_weak)
     focus = st.toggle("Show selected path only", value=path["status"] == "ok", disabled=path["status"] != "ok")
@@ -466,16 +475,17 @@ def _graph_panel(graph, origin: str, source: str, end: str, include_weak: bool) 
         st.info("Choose two different reports to investigate a relationship.")
     elif path["status"] != "ok":
         st.info("No eligible path connects these reports under the current evidence filter.")
-    st.iframe(render_graph_html(visible, highlighted_edges=route_edges, compact=True, path=path), height=445,
-              alt="Offline interactive report and indicator graph with evidence details")
+    with st.container(key="ops_investigation_canvas"):
+        st.iframe(render_graph_html(visible, highlighted_edges=route_edges, compact=True, path=path,
+                                   display_labels=display_labels, endpoints=(source, end)), height=480,
+                  alt="Offline interactive report and indicator graph with evidence details")
     if path["hops"]:
         _metric_cards([
             ("Relationship", label(path["relationship"])), ("Evidence strength", label(path["strength"])),
             ("Hops", len(path["hops"])), ("Traversal cost", path["traversal_cost"]),
         ])
         st.subheader("Supporting path evidence")
-        aliases = report_aliases(visible)
-        st.text(f"Selected reports: {aliases[report_node(source)]} · {source} → {aliases[report_node(end)]} · {end}")
+        st.text(f"From {display_labels[report_node(source)]} → To {display_labels[report_node(end)]}")
         _link_evidence(path["hops"])
         if direct and path["relationship"] == "indirect":
             st.markdown("**Other direct evidence**")
@@ -580,7 +590,7 @@ def campaign_discovery(connection, origin: str) -> None:
         section_heading("Temporal activity")
         st.caption(f"Reported {date_label(reports['first_at'])} to {date_label(reports['last_at'])} · "
                    f"Missing or invalid incident dates: {incidents['missing_or_invalid_count']}")
-        _activity_lines(reports["daily_counts_utc"], incidents["daily_counts_utc"], height=180)
+        _activity_lines(reports["daily_counts_utc"], incidents["daily_counts_utc"], height=220)
         section_heading("Connected indicators")
         st.caption("Coverage counts distinct linked reports. Text clusters are shown in Model Performance.")
         for indicator in candidate["shared_indicators"]:
