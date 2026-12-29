@@ -1,6 +1,7 @@
 """Integration and leakage-verification tests for preprocessed datasets."""
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -17,13 +18,23 @@ from src.preprocessing.url_dataset import (
 )
 
 
+def _require_local_files(*paths: Path) -> None:
+    """Skip local-artifact checks on a fresh clone unless strict mode is requested."""
+    missing = [str(path) for path in paths if not path.exists()]
+    if missing:
+        message = "Local dataset artifacts are not stored in Git: " + ", ".join(missing)
+        if os.environ.get("SCAMGRAPH_REQUIRE_LOCAL_ARTIFACTS") == "1":
+            pytest.fail(message)
+        pytest.skip(message)
+
+
 def test_raw_dataset_integrity_checksums() -> None:
     expected = {
         Path("data/raw/uci_sms_spam/SMSSpamCollection"): "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
         Path("data/raw/phiusiil/data.csv"): "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
     }
+    _require_local_files(*expected)
     for path, digest in expected.items():
-        assert path.exists()
         assert sha256_file(path) == digest
 
 
@@ -76,6 +87,11 @@ def test_synthetic_url_registered_domain_isolation(tmp_path: Path) -> None:
 
 
 def test_processed_datasets_zero_leakage_and_labels() -> None:
+    _require_local_files(
+        Path("data/processed/english_sms/manifest.json"),
+        Path("data/processed/bengali_sms/manifest.json"),
+        Path("data/processed/phiusiil/manifest.json"),
+    )
     en_m = json.loads(Path("data/processed/english_sms/manifest.json").read_text(encoding="utf-8"))
     assert en_m["exact_text_overlap"] == {"train_val_overlap": 0, "train_test_overlap": 0, "val_test_overlap": 0}
     assert set(en_m["processed_label_counts"].keys()) == {"ham", "spam"}

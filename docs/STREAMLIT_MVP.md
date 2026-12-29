@@ -55,7 +55,7 @@ The app has no combined scam probability. A corpus label, a contextual rule, a h
 
 Tests cover all pages, case handoffs, direct and indirect paths, no-path behavior, missing inputs and models, origin isolation, rerun-safe submission, the read-only assistant, and the Windows database publication race. The browser walkthrough used a fresh fictional database and blocked off-origin requests. It checked the laptop and projector layouts and captured the screenshots below.
 
-- Targeted pytest passed **22 tests in 28.72 s**. Full pytest passed **159 tests in 39.01 s** with four existing scikit-learn warnings for single-label evaluation subgroups.
+- Targeted and full test counts depend on whether local datasets/models are present. On a fresh clone, local-artifact checks skip explicitly; on the prepared competition machine, run with `SCAMGRAPH_REQUIRE_LOCAL_ARTIFACTS=1` so missing datasets or models fail instead of skipping.
 - `pip check` found no broken requirements. SHA-256 checks matched 8 raw inputs, 13 processed files, 2 fictional fixture files, 21 model artifacts, 3 experiment locks, and 4 locked English evaluation source files. The URL deployment selection remains abstained.
 - Chrome visited all six pages at laptop and projector sizes (1440 × 960 and 1280 × 720). The walkthrough rendered Bangla text and the offline PyVis canvas, followed the saved report to a strong indirect path and an offline investigation report, and verified **41 fictional SQLite rows after one save**. It recorded zero off-origin requests and zero JavaScript exceptions.
 

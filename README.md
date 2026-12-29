@@ -29,7 +29,7 @@ ScamGraph BD combines three levels of intelligence:
 
 1. **Detection:** Machine learning and NLP models analyze suspicious messages and URLs.
 2. **Discovery:** Indicator extraction, text similarity, clustering, and graph algorithms surface potentially related incidents and candidate scam campaigns.
-3. **Investigation:** An evidence-grounded, tool-calling AI assistant retrieves findings from investigation modules and presents structured summaries, uncertainty, and prevention guidance.
+3. **Investigation:** A deterministic, evidence-grounded offline assistant runs bounded read-only investigation tools and presents structured summaries, uncertainty, and prevention guidance. No external LLM provider is active in the competition release.
 
 ---
 
@@ -51,16 +51,18 @@ User Submission
 
 ---
 
-## Planned Features
+## Eleven-Feature Design and Competition Scope
 
-1. **Intelligent Scam Submission and Evidence Management** — Validate and store suspicious messages, URLs, descriptions, platform metadata, optional screenshots, evidence provenance, and report review status.
+The eleven features below are the frozen design. The competition release demonstrates one complete investigation end to end; items marked optional, exploratory, or future work are not presented as fully implemented production capabilities.
+
+1. **Intelligent Scam Submission and Evidence Management** — Validate and store suspicious messages, URLs, descriptions, platform metadata, evidence provenance, and report review status. Screenshot OCR is future work.
 2. **Multilingual Scam Detection, Category Identification and Social Engineering Analysis** — Analyze English, Bangla, Banglish, and mixed-language messages (subject to verified dataset availability) with TF-IDF/ML models, contextual category rules, and social engineering tactic identification.
 3. **Hybrid URL Intelligence** — Passive URL parsing, lexical feature extraction, Random Forest classification, historical lookup, and optional threat-intelligence checks without visiting suspicious URLs.
 4. **Context-Aware Indicator Extraction, Intelligence Explorer and Pre-Payment Safety Checker** — Extract and normalize phone numbers, URLs, domains, emails, payment IDs, amounts, and claimed organizations with context-aware roles, independent indicator lookup, and pre-payment safety checks.
 5. **Scam Template, Similarity and Duplicate Discovery** — Identify duplicate and similar historical messages using TF-IDF cosine similarity, K-Means clustering, and optional multilingual embeddings.
 6. **Evidence-Aware Interactive Relationship Graph and Investigation Paths** — Dynamically link reports and extracted indicators using NetworkX and PyVis with weighted relationships and explainable direct/indirect investigation paths.
 7. **Temporal Scam Campaign and Emerging Pattern Discovery** — Surface candidate incident groups, temporal campaign trends, emerging reporting patterns, and key indicators using connected components, community detection, and centrality metrics.
-8. **Agentic AI Investigation Assistant** — Evidence-grounded tool-calling assistant with visible execution traces, grounded explanations, and uncertainty reporting.
+8. **Evidence-Grounded Investigation Assistant** — Deterministic offline assistant over bounded read-only tools, with visible execution traces, grounded explanations, and uncertainty reporting. An external LLM provider is not active in the competition release.
 9. **Scam Intelligence Analytics Dashboard** — Interactive Plotly visualizations separating dataset statistics from application reports.
 10. **ML and Investigation Evaluation Laboratory** — Reproducible evaluation of classification, clustering, indicator extraction, and graph logic.
 11. **Explainable Scam Assessment, Investigation Reports and Prevention** — Clear separation of model predictions, extracted evidence, graph relationships, uncertainty, structured investigation reports, and practical prevention guidance.
@@ -70,8 +72,9 @@ User Submission
 ## Proposed Technology Stack
 
 - **Core:** Python, Pandas, NumPy, Scikit-learn, Regex (`re`), `urllib.parse`, SQLite (`sqlite3`), NetworkX, PyVis, Streamlit, Plotly, Joblib, Git/GitHub.
-- **Optional (Pending Verification):** Sentence Transformers, PyTorch, LLM API with tool calling, external threat-intelligence APIs (URLhaus, PhishTank, RDAP), Screenshot OCR.
-- **Deferred (Post-Competition):** React, FastAPI, PostgreSQL, Neo4j, Docker, microservices.
+- **Optional / future (not required for the competition demo):** Sentence Transformers, PyTorch, LLM API with tool calling, external threat-intelligence APIs (URLhaus, PhishTank, RDAP), screenshot OCR.
+- **Experimental code in this repository:** A React/FastAPI overview prototype exists under `frontend/` and `src/api/`; it is not the competition presentation path. The supported competition interface is Streamlit.
+- **Deferred (Post-Competition):** Production React/FastAPI deployment, PostgreSQL, Neo4j, Docker, microservices.
 
 ---
 
@@ -99,13 +102,27 @@ Developed for an AI and Data Science course competition, demonstrating Python pr
 
 ### Launch the offline demo
 
-From the repository root in PowerShell:
+Create an environment and install the pinned competition dependencies first.
+
+Windows PowerShell:
 
 ~~~powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -B -m streamlit run app.py
 ~~~
 
+Linux/macOS:
+
+~~~bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B -m streamlit run app.py
+~~~
+
 Open `http://127.0.0.1:8501` and choose **Open fictional scenario** on **Overview**. The app seeds a separate writable fictional workspace for practice submissions. The walkthrough connects a new report to masked historical matches, a graph path, a candidate campaign, and an evidence-grounded investigation report.
+
+**Local model artifacts:** trained `.joblib` models, raw/processed datasets, and SQLite demo databases are intentionally not stored in Git. A fresh clone can open the fictional workspace and saved evaluation reports, but live message classification will abstain until the approved local artifacts exist at `models/bengali_sms/primary/svm_combined.joblib` and `models/english_sms/nb_combined.joblib`. For the competition, use the prepared presentation machine containing those checksum-verified artifacts; do not retrain or replace them on presentation day. Rebuilding them requires the frozen local datasets and the training modules under `src/ml/`, and any rebuilt artifact must match the experiment-lock hashes before the app will load it.
 
 ---
 
@@ -116,6 +133,8 @@ Open `http://127.0.0.1:8501` and choose **Open fictional scenario** on **Overvie
 - Submitted suspicious URLs are **never** automatically visited.
 - Spam classification and scam detection are distinct tasks; dataset limitations and local-language scarcity will be explicitly documented.
 - Synthetic test reports are clearly labeled and never presented as real Bangladesh scam statistics.
+- Bengali benchmark scores describe the supplied corpus only; its real/translated/synthetic proportions are unknown, and semantic near-duplicates below the grouping threshold may remain. They are not real-world field performance.
+- The URL model with scheme features is a shortcut diagnostic, not the headline result. The no-scheme model missed its deployment gate, so live URL classification abstains and only passive structural observations are shown.
 - Personal information and credentials are protected and masked in demonstrations.
 
 ---

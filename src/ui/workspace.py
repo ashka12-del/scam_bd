@@ -62,6 +62,10 @@ def open_workspace(origin: str):
         raise ValueError("Choose separate application database paths.")
     path = demo_path if demo else real_path
     path.parent.mkdir(parents=True, exist_ok=True)
+    if demo and path.exists() and path.is_file() and path.stat().st_size == 0:
+        # A zero-byte leftover is not a database; remove only that empty file so
+        # the fictional workspace can be seeded. Non-empty files are never replaced.
+        path.unlink()
     if demo and not path.exists():
         # Publish a complete seed so a second browser session never sees a partial fixture.
         with TemporaryDirectory(dir=path.parent) as temporary:

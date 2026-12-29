@@ -135,6 +135,13 @@ def test_explorer_lookup_validation_and_masking(isolated_paths):
     assert any("valid identifier" in item.value for item in app.warning)
 
 
+def test_empty_demo_database_file_is_reseeded(isolated_paths):
+    demo_path, _ = isolated_paths
+    demo_path.write_bytes(b"")
+    with closing(open_workspace("synthetic")) as demo:
+        assert demo.execute("SELECT COUNT(*) FROM reports").fetchone()[0] == 40
+
+
 def test_database_isolation_and_idempotent_retry(isolated_paths):
     demo_path, real_path = isolated_paths
     with closing(open_workspace("synthetic")) as demo, closing(open_workspace("real")) as real:

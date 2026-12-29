@@ -8,12 +8,14 @@ From the repository root in PowerShell:
 
 ~~~powershell
 .\.venv\Scripts\python.exe -B -m pip check
+$env:SCAMGRAPH_REQUIRE_LOCAL_ARTIFACTS = "1"
 .\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
 $env:SCAMGRAPH_DEMO_DB = "data/demo/competition-2026-12-30-reseeded.sqlite3"
 .\.venv\Scripts\python.exe -B -m streamlit run app.py
 ~~~
 
 - Open `http://127.0.0.1:8501` and check the **Fictional workspace** label. The presentation starts with 40 fictional reports in its own database. For rehearsal, use a different filename such as `data/demo/rehearsal.sqlite3` so the presentation database stays at 40 reports until the live save.
+- SQLite databases and trained model artifacts are not stored in Git. Before leaving for the venue, confirm the presentation laptop already contains the intended demo database (or deliberately seed a fresh one) and the checksum-verified local models under `models/`. A fresh clone alone is not the prepared competition machine.
 - Check the layout at the projector resolution. Keep the [release screenshots](STREAMLIT_MVP.md#screenshot-gallery) available as a backup.
 
 ## Live walkthrough

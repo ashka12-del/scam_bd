@@ -142,7 +142,7 @@
 - The competition opens in a separate writable fictional workspace. A fixed report ID per draft and SQLite uniqueness protect a save across reruns. The real workspace requires explicit loopback opt-in and uses its own file.
 - The fictional advance-fee scenario connects a new report to historical SQLite evidence. The graph uses the offline masked PyVis renderer with strong and weak evidence explained separately.
 - Six targeted tests and 148 full-suite tests passed. The full suite emitted four existing subgroup warnings. Dependency and frozen-artifact checks passed, including URL deployment abstention.
-- The offline Chrome walkthrough rendered all six pages, found a two-hop strong path from the new fictional submission, and verified 41 rows after one save. The [application guide and screenshot gallery](docs/STREAMLIT_MVP.md) document launch, verification, and scope limits. Phase 10 remains pending.
+- The offline Chrome walkthrough rendered all six pages, found a two-hop strong path from the new fictional submission, and verified 41 rows after one save. The [application guide and screenshot gallery](docs/STREAMLIT_MVP.md) document launch, verification, and scope limits.
 
 ### Phase 9 — Candidate Campaigns and Message Clusters
 
