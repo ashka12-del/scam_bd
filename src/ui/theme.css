@@ -203,3 +203,52 @@ textarea, input { font-family: "Segoe UI", "Nirmala UI", "Vrinda", system-ui, sa
   .ops-hero { grid-template-columns: 1fr; }
   .ops-flow { grid-template-columns: repeat(2,1fr); }
 }
+
+/* Readability pass: larger presentation text and aligned navigation. */
+html { font-size: 17px; }
+.stMainBlockContainer { padding: 1.15rem 2rem 2.4rem; }
+.stMainBlockContainer > [data-testid="stVerticalBlock"] { gap: .95rem; }
+@media (min-width: 900px) {
+  [data-testid="stSidebar"][data-collapsed="false"] { min-width: 258px; max-width: 258px; width: 258px !important; }
+}
+[data-testid="stSidebarUserContent"] { padding: .85rem 1rem 1.2rem; }
+.ops-brand { gap: .75rem; }
+.ops-brand strong { font-size: 1.18rem; }
+.ops-brand small { font-size: .76rem; white-space: normal; line-height: 1.35; }
+.ops-brand-mark { width: 40px; height: 40px; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: .28rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+  max-width: none; min-height: 46px; padding: .62rem .72rem; display: flex; align-items: center;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child { display: none !important; }
+[data-testid="stSidebar"] [role="radiogroup"] p { font-size: .94rem; line-height: 1.25; }
+[data-testid="stSidebar"] [role="radiogroup"] span[role="img"] { font-size: 1.18rem; margin-right: .55rem; vertical-align: -.18em; }
+.ops-sidebar-footer { font-size: .82rem; }
+.ops-topbar { font-size: .86rem; min-height: 42px; }
+[data-testid="stMain"] h1 { font-size: clamp(2rem, 3vw, 2.65rem); }
+[data-testid="stMain"] h2 { font-size: 1.28rem; }
+[data-testid="stMain"] h3 { font-size: 1.12rem; }
+.ops-page-subtitle { font-size: 1.02rem; margin-bottom: .55rem; }
+.ops-hero { padding: 1.45rem 1.55rem; gap: 1.5rem; }
+.ops-hero h2 { font-size: clamp(1.55rem, 2.5vw, 2.05rem); }
+.ops-hero p { font-size: 1rem; }
+.ops-eyebrow { font-size: .78rem; }
+.ops-flow li { padding: .9rem .55rem; }
+.ops-flow span { font-size: .86rem; }
+[data-testid="stMain"] [class*="st-key-ops_metric_"] { min-height: 104px; }
+[data-testid="stMain"] [data-testid="stMetricLabel"] p { font-size: .88rem; }
+[data-testid="stMain"] [data-testid="stMetricValue"] { font-size: 2rem; }
+[data-testid="stMain"] button { min-height: 2.9rem; font-size: .96rem; }
+.ops-panel-heading span { font-size: .86rem; }
+.ops-case-row { min-height: 42px; grid-template-columns: minmax(0,1fr) auto; column-gap: .8rem; }
+.ops-case-row strong { font-size: .88rem; white-space: nowrap; }
+.ops-case-row small { font-size: .8rem; white-space: nowrap; }
+.ops-campaign-row strong { font-size: .94rem; }
+.ops-campaign-row small { font-size: .82rem; }
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p { line-height: 1.55; }
+[data-testid="stMain"] label p { font-size: .94rem; }
+@media (max-width: 1100px) {
+  html { font-size: 16px; }
+  .stMainBlockContainer { padding-inline: 1.1rem; }
+}
