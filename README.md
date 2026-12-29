@@ -4,7 +4,7 @@
 
 > *Detect suspicious content. Discover hidden connections. Investigate potential scam campaigns.*
 
-> **Project status:** Phases 5 and 6 are complete. Context-aware indicators and original evidence are available through a local SQLite submission and historical search service. The fictional demo is seeded separately. Phases 7 and 8 await approval.
+> **Project status:** The competition release integrates six Streamlit pages, a dynamic evidence graph, and a deterministic offline investigation assistant. The fictional demo runs locally.
 
 ---
 
@@ -91,7 +91,21 @@ Developed for an AI and Data Science course competition, demonstrating Python pr
 - **Phases 3.3–3.4:** The [unified message intelligence service](docs/MESSAGE_INTELLIGENCE.md) is available for local inference and reviewed synthetic development evaluation.
 - **Phase 4:** Both URL Random Forest variants, the HTTPS-only subset and the scheme-flip diagnostic were evaluated. See the [URL Intelligence report](docs/URL_INTELLIGENCE.md).
 - **Phases 5–6:** [Indicator extraction](docs/INDICATOR_EXTRACTION.md) and [evidence storage and lookup](docs/EVIDENCE_DATABASE.md) are available locally. The fictional demo contains 40 approved cases.
-- **Next:** Review the extraction and database checkpoint before approving Phases 7 and 8.
+- **Phases 7 and 8** — Historical report retrieval and an evidence graph with contextual roles, explainable paths, and a masked offline PyVis export. See the [implementation guide and demo commands](docs/INVESTIGATION_GRAPH.md).
+- **Phase 9** — Evidence-based candidate campaigns, UTC activity summaries, and separate exploratory K-Means and retrieval comparisons. See the [Phase 9 implementation guide and demo commands](docs/CAMPAIGN_DISCOVERY.md).
+- **Phase 10 & 10.1** — Deterministic offline investigation over seven bounded read-only tools. See the [investigation assistant guide](docs/INVESTIGATION_ASSISTANT.md).
+- **Phases 11A and 11B** — Streamlit competition interface, connected report and evidence navigation, and offline graph and evaluation views. See the [application guide and screenshots](docs/STREAMLIT_MVP.md).
+- **Release verification** — See the [competition demonstration checklist](docs/COMPETITION_DEMO_CHECKLIST.md).
+
+### Launch the offline demo
+
+From the repository root in PowerShell:
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m streamlit run app.py
+~~~
+
+Open `http://127.0.0.1:8501` and choose **Open fictional scenario** on **Overview**. The app seeds a separate writable fictional workspace for practice submissions. The walkthrough connects a new report to masked historical matches, a graph path, a candidate campaign, and an evidence-grounded investigation report.
 
 ---
 

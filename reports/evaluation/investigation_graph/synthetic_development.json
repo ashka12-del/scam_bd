@@ -1,0 +1,211 @@
+{
+  "evaluation": "synthetic_development_only",
+  "graph": {
+    "reports": 40,
+    "indicators": 63,
+    "bipartite": true,
+    "edges_by_strength": {
+      "strong": 43,
+      "weak": 20,
+      "excluded": 44
+    },
+    "evidence_occurrences": 152
+  },
+  "retrieval": {
+    "top_k": 5,
+    "groups": [
+      {
+        "group": "DUP_EXACT_01",
+        "query_count": 2,
+        "annotated_ordered_pairs": 2,
+        "matched_ordered_pairs": {
+          "exact_duplicates": 2,
+          "template_matches": 0,
+          "word_matches": 2,
+          "character_matches": 2
+        }
+      },
+      {
+        "group": "DUP_NEAR_02",
+        "query_count": 2,
+        "annotated_ordered_pairs": 2,
+        "matched_ordered_pairs": {
+          "exact_duplicates": 0,
+          "template_matches": 0,
+          "word_matches": 2,
+          "character_matches": 2
+        }
+      },
+      {
+        "group": "TPL_JOB_01",
+        "query_count": 2,
+        "annotated_ordered_pairs": 2,
+        "matched_ordered_pairs": {
+          "exact_duplicates": 0,
+          "template_matches": 0,
+          "word_matches": 2,
+          "character_matches": 2
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query_count": 3,
+        "annotated_ordered_pairs": 6,
+        "matched_ordered_pairs": {
+          "exact_duplicates": 0,
+          "template_matches": 0,
+          "word_matches": 4,
+          "character_matches": 3
+        }
+      }
+    ],
+    "annotation_policy": "Known positive pairs only. Other retrieved reports were not counted as errors."
+  },
+  "positive_pairs": [
+    {
+      "reports": [
+        "SYNTH-001",
+        "SYNTH-002"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "payment_id"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-002",
+        "SYNTH-004"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "url"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-004",
+        "SYNTH-003"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "payment_id"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-003",
+        "SYNTH-005"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "url"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-007",
+        "SYNTH-008"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "url"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-017",
+        "SYNTH-018"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "payment_id",
+        "url"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-021",
+        "SYNTH-022"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "payment_id"
+      ]
+    },
+    {
+      "reports": [
+        "SYNTH-034",
+        "SYNTH-035"
+      ],
+      "strong_direct_found": true,
+      "shared_eligible_types": [
+        "payment_id",
+        "url"
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "reports": [
+        "SYNTH-001",
+        "SYNTH-006"
+      ],
+      "strong_direct_found": false,
+      "strong_path_found": false
+    },
+    {
+      "reports": [
+        "SYNTH-022",
+        "SYNTH-023"
+      ],
+      "strong_direct_found": false,
+      "strong_path_found": false
+    },
+    {
+      "reports": [
+        "SYNTH-021",
+        "SYNTH-024"
+      ],
+      "strong_direct_found": false,
+      "strong_path_found": false
+    },
+    {
+      "reports": [
+        "SYNTH-025",
+        "SYNTH-026"
+      ],
+      "strong_direct_found": false,
+      "strong_path_found": false
+    },
+    {
+      "reports": [
+        "SYNTH-027",
+        "SYNTH-028"
+      ],
+      "strong_direct_found": false,
+      "strong_path_found": false
+    }
+  ],
+  "path_checks": [
+    {
+      "path_id": "DEMO_PATH_01",
+      "status": "ok",
+      "reports": [
+        "SYNTH-001",
+        "SYNTH-002",
+        "SYNTH-004",
+        "SYNTH-003"
+      ],
+      "indicator_types": [
+        "payment_id",
+        "url",
+        "payment_id"
+      ],
+      "strength": "strong",
+      "traversal_cost": 6,
+      "hop_count": 3,
+      "matched_annotated_route": true
+    }
+  ]
+}

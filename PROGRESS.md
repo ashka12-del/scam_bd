@@ -7,7 +7,7 @@
 - **Project:** ScamGraph BD
 - **Current Root:** ScamGraph-BD repository root.
 - **Competition Date:** December 30, 2026
-- **Current Phase:** Phases 5 and 6 indicator extraction and evidence database completed. Phases 7 and 8 await approval.
+- **Current Phase:** Phase 11B competition redesign and release verification awaiting final review.
 
 ---
 
@@ -81,6 +81,77 @@
 ---
 
 ## 3. Current Checkpoint
+
+### Phase 11B — Competition Interface and Release Verification
+
+#### Visual redesign correction
+
+- Reworked the six Streamlit layouts around a 214-pixel desktop navigation rail, an origin-aware workspace header, compact metric cards, and direct handoffs between reports, lookup, the graph, and campaigns.
+- Made the graph canvas and clickable evidence inspector share an offline frame. The inspector uses masked node labels, contextual roles, and stored occurrence references. Graph matching and path selection still use the existing evidence services.
+- Browser review compares all six pages at 1440 × 900 and 1280 × 720. At 1280 × 720 the overview chart starts at y=306 (previously y=526), and the graph frame starts at y=273 (previously y=396). See the [before-and-after captures](reports/app_review/visual-redesign/README.md).
+- Regression checks passed with 22 targeted tests and 159 full-suite tests. The full suite reported four scikit-learn warnings for single-label test cases.
+
+- Redesigned six Streamlit pages with a shared dark theme, readable evidence labels, and origin-scoped handoffs from report submission through lookup, graph, campaign, and deterministic reporting.
+- Corrected the campaign evidence type projection. Each occurrence now displays its parent indicator's type. Coverage uses distinct linked reports divided by reports in the candidate.
+- The first demo database is published by a hard link or Windows non-replacing rename. Existing files win a concurrent publication race. Regression tests exercise the Windows fallback and preserved evidence.
+- The Model Performance page opens with the validation-selected classifiers and distinguishes held-out metrics, URL abstention, and exploratory fictional experiments.
+- Release checks passed with 22 targeted tests, 159 full-suite tests, four existing scikit-learn warnings, and no broken requirements. Frozen-file checks matched 8 raw inputs, 13 processed files, 2 fictional fixture files, 21 model artifacts, 3 locks, and 4 locked English evaluation source files.
+- The offline Chrome walkthrough covered all six pages at 1440 × 960 and 1280 × 720. One save produced 41 fictional SQLite rows. It rendered the graph and deterministic investigation report with zero off-origin requests and zero JavaScript exceptions.
+- See the [application guide](docs/STREAMLIT_MVP.md) and [competition checklist](docs/COMPETITION_DEMO_CHECKLIST.md).
+
+### Phase 10.1 — Reliability Correction and Final Investigation Verification
+- **Status:** Completed
+- **Workspace `os.link()` Investigation & Fix (`src/ui/workspace.py`):**
+  - Confirmed `os.link()` fails with `PermissionError [WinError 5]` inside the Windows agent sandbox (while succeeding outside the sandbox in normal local Windows).
+  - Added `_publish_seeded_database()` using `os.link` first and falling back—only on `PermissionError`/`NotImplementedError`—to an exclusive `os.open(..., os.O_CREAT | os.O_EXCL)` init lock + atomic `os.replace`, preserving non-overwrite, concurrent safety, and origin/trigger checks.
+- **Investigation Timings:**
+  - Cold-start `investigate_report`: `81.31 ms` (bottleneck: `find_similar_reports` `55.89 ms`); warm-start: `64.07 ms` / `66.12 ms`.
+- **Integrity & Verification:**
+  - Verified `8` raw, `13` processed, `2` synthetic, `21` model artifacts, and `3` experiment lock files (`MISMATCHES: []`).
+  - `pip check`: `No broken requirements found.`
+  - Targeted & full `pytest` verified after final edits (see verification report); live Chrome DevTools could not connect (`DevToolsActivePort` not enabled), so Streamlit UI was verified via `AppTest`.
+
+---
+
+### Phase 10 — Evidence-Grounded Investigation Assistant
+- **Status:** Completed (deterministic offline default; optional Gemini free-tier API evaluated as deferred)
+- **Implementation:**
+  - Verified all seven bounded, read-only tools in `src/investigation/tools.py` (`analyze_message`, `analyze_url`, `extract_indicators`, `lookup_indicator`, `find_similar_reports`, `investigate_path`, `inspect_campaign`) with strict argument schemas, call/archive limits, deadlines, and redacted traces.
+  - Added `src/investigation/assistant.py` (`investigate_report`) to run the deterministic offline tool sequence, enforce `data_origin` isolation, support optional `ToolProvider` selection (`src/investigation/provider.py`) gated to the exact 40-report fictional corpus (`fixture_ids`), fall back deterministically on provider/timeout/validation failures, and build evidence-grounded reports with uncertainty notes (including URL deployment abstention) and immediate-help guidance.
+  - Integrated the **Investigation assistant** panel into the Streamlit **Investigation Graph** page (`src/ui/pages.py`).
+  - Evaluated Gemini API free-tier feasibility in `docs/INVESTIGATION_ASSISTANT.md` (`gemini-2.5-flash` / `gemini-2.0-flash`, RPM/RPD/privacy limits, fictional-only gating, no external calls or extra dependencies installed).
+- **Verification:**
+  - `tests/test_investigation_assistant.py`: `7 passed in 51.45s` (covering all 7 tools, prompt-injection resistance on `SYNTH-038`/`SYNTH-039`, immediate-help guidance on `SYNTH-040`, origin isolation, invalid args, timeouts, call limits, and provider failures).
+  - `pip check`: `No broken requirements found.`
+  - Synthetic fixture integrity preserved (`investigation_reports.json` SHA-256 `5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a`).
+
+---
+
+### Phase 11A — Local Streamlit Investigation MVP
+
+- The six-page app integrates stored counts and Plotly charts, message and passive URL analysis, report submission, search, evidence paths, candidate campaigns, and saved evaluations.
+- The competition opens in a separate writable fictional workspace. A fixed report ID per draft and SQLite uniqueness protect a save across reruns. The real workspace requires explicit loopback opt-in and uses its own file.
+- The fictional advance-fee scenario connects a new report to historical SQLite evidence. The graph uses the offline masked PyVis renderer with strong and weak evidence explained separately.
+- Six targeted tests and 148 full-suite tests passed. The full suite emitted four existing subgroup warnings. Dependency and frozen-artifact checks passed, including URL deployment abstention.
+- The offline Chrome walkthrough rendered all six pages, found a two-hop strong path from the new fictional submission, and verified 41 rows after one save. The [application guide and screenshot gallery](docs/STREAMLIT_MVP.md) document launch, verification, and scope limits. Phase 10 remains pending.
+
+### Phase 9 — Candidate Campaigns and Message Clusters
+
+- Connected Components groups reports using eligible strong evidence in one data origin. Each candidate records distinct-report indicator centrality, occurrence references, and separate UTC reporting and incident activity.
+- The fictional evaluation produced 7 candidates with 22 reports. All 8 reviewed positive pairs grouped and none of the 5 negative controls grouped. Two of three annotated campaigns matched exactly. The third also included `SYNTH-038`, which shares an eligible payment identifier with two annotated reports.
+- Word and character K-Means sweeps took 184 ms and 171 ms on the recorded run. The maximum silhouettes were 0.0565 and 0.0721. No optimal K was selected, and K-Means remains an exploratory comparison.
+- Repeated-punctuation normalization recovered both job-template directions. The cross-script lottery family still missed under template matching. Combined cosine retrieved 9/12 annotated ordered pairs, compared with 10/12 for word and 9/12 for character retrieval.
+- Verification finished with 13 targeted and 142 full-suite tests passing. The full suite emitted four existing subgroup warnings. `pip check` and checksum verification passed. See the [Phase 9 guide](docs/CAMPAIGN_DISCOVERY.md) for details, limitations, and demo commands.
+
+### Phases 7 and 8 — Historical Retrieval and Evidence Graph
+
+- Historical retrieval excludes the query report and stays within its data origin. It returns normalized exact duplicates, masked-template matches, and separate word and character cosine rankings.
+- A NetworkX graph is rebuilt from SQLite evidence. Each edge retains its supporting occurrences, and strong relationships require eligible roles on both sides. Path explanations report strength and traversal cost separately.
+- The fictional evaluation produced 40 reports, 63 indicators, 152 occurrences, and 107 report-to-indicator edges. All eight annotated direct positives were recovered. None of the five negative controls had a strong path. The three-hop `DEMO_PATH_01` resolved with total cost 6.
+- Word and character top-five retrieval recovered 10/12 and 9/12 annotated ordered pairs respectively. The exact rule recovered the two annotated exact matches. The strict masked-template rule missed both annotated template families.
+- All 7 targeted tests and 136 full-suite tests passed. The full suite emitted four existing synthetic-subgroup warnings. `pip check` reported no broken requirements.
+- Chrome rendered the masked graph with outbound access blocked. Checksums matched for 8 raw files, 13 processed files, 2 synthetic fixtures, 21 model artifacts, 3 held-out locks, and 4 English evaluation source files.
+- The offline export, reproduction steps, evaluation limits, and explanations are documented in the [implementation guide](docs/INVESTIGATION_GRAPH.md). K-Means remains deferred.
 
 ### Phases 5 and 6 — Context-Aware Indicators and Evidence Database
 
@@ -164,11 +235,12 @@
 - [x] **Phase 4** — URL intelligence (validation deployment abstention)
 - [x] **Phase 5** — Indicator extraction
 - [x] **Phase 6** — Database and report management
-- [ ] **Phase 7** — Scam template discovery
-- [ ] **Phase 8** — Relationship graph
-- [ ] **Phase 9** — Possible campaign discovery
-- [ ] **Phase 10** — Agentic AI investigation
-- [ ] **Phase 11** — Dashboard and integration
+- [x] **Phase 7** — Scam template discovery and historical retrieval
+- [x] **Phase 8** — Evidence relationship graph and offline visualization
+- [x] **Phase 9** — Possible campaign discovery and exploratory clustering
+- [x] **Phase 10** — Deterministic offline investigation and provider feasibility review
+- [x] **Phase 11A** — Local Streamlit dashboard and investigation MVP
+- [x] **Phase 11B** — Competition interface and connected investigation workflow
 - **Phase 12** — Evaluation and MLOps:
   - [ ] Phase 12 — Evaluation and MLOps
 - [ ] **Phase 13** — Competition preparation
@@ -199,4 +271,4 @@
 
 ## 7. Next Checkpoint
 
-- Review Phases 5 and 6 and approve Phases 7 and 8 before implementation.
+- Review the competition release before further changes.

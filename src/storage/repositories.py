@@ -108,7 +108,7 @@ def get_report(connection: sqlite3.Connection, report_id: str, *, include_eviden
             )
         }
         report["indicator_occurrences"] = [dict(record) for record in connection.execute(
-            """SELECT i.indicator_type, i.normalized_value, i.scope, o.source_field, o.start_offset,
+            """SELECT o.occurrence_id, i.indicator_type, i.normalized_value, i.scope, o.source_field, o.start_offset,
                       o.end_offset, o.context_start, o.context_end, o.contextual_role, o.raw_value,
                       o.extraction_method, o.matched_rule_id, o.provider, o.platform, o.currency,
                       o.comparison_key, o.warnings_json

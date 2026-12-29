@@ -1,0 +1,4070 @@
+{
+  "evaluation": "synthetic_development_only",
+  "versions": {
+    "python": "3.13.15",
+    "scikit-learn": "1.10.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5"
+  },
+  "campaign_discovery": {
+    "elapsed_seconds": 0.003623,
+    "campaigns": [
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-001",
+          "SYNTH-002",
+          "SYNTH-003",
+          "SYNTH-004",
+          "SYNTH-005",
+          "SYNTH-038"
+        ],
+        "report_count": 6,
+        "shared_evidence_types": [
+          "payment_id",
+          "url"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 3,
+            "indicator_type": "payment_id",
+            "connected_report_count": 3,
+            "degree_centrality": 0.5,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-001",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 3,
+                    "source_field": "original_message",
+                    "start_offset": 55,
+                    "end_offset": 69,
+                    "context_start": 31,
+                    "context_end": 115,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-002",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 9,
+                    "source_field": "original_message",
+                    "start_offset": 60,
+                    "end_offset": 74,
+                    "context_start": 28,
+                    "context_end": 122,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-038",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 144,
+                    "source_field": "original_message",
+                    "start_offset": 108,
+                    "end_offset": 122,
+                    "context_start": 92,
+                    "context_end": 123,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 6,
+            "indicator_type": "url",
+            "connected_report_count": 2,
+            "degree_centrality": 0.3333333333333333,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-002",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 11,
+                    "source_field": "original_message",
+                    "start_offset": 96,
+                    "end_offset": 122,
+                    "context_start": 28,
+                    "context_end": 122,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-004",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 23,
+                    "source_field": "original_message",
+                    "start_offset": 37,
+                    "end_offset": 63,
+                    "context_start": 27,
+                    "context_end": 111,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 9,
+            "indicator_type": "payment_id",
+            "connected_report_count": 2,
+            "degree_centrality": 0.3333333333333333,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-003",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 16,
+                    "source_field": "original_message",
+                    "start_offset": 48,
+                    "end_offset": 62,
+                    "context_start": 32,
+                    "context_end": 110,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-004",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 29,
+                    "source_field": "original_message",
+                    "start_offset": 100,
+                    "end_offset": 114,
+                    "context_start": 28,
+                    "context_end": 115,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 11,
+            "indicator_type": "url",
+            "connected_report_count": 2,
+            "degree_centrality": 0.3333333333333333,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-003",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 19,
+                    "source_field": "original_message",
+                    "start_offset": 102,
+                    "end_offset": 130,
+                    "context_start": 32,
+                    "context_end": 130,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-005",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 31,
+                    "source_field": "original_message",
+                    "start_offset": 60,
+                    "end_offset": 88,
+                    "context_start": 38,
+                    "context_end": 88,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-01T10:00:00+00:00",
+          "last_at": "2026-12-09T16:00:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 6,
+          "daily_counts_utc": {
+            "2026-12-01": 1,
+            "2026-12-02": 1,
+            "2026-12-03": 1,
+            "2026-12-04": 1,
+            "2026-12-05": 1,
+            "2026-12-09": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-09"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-01T09:30:00+00:00",
+          "last_at": "2026-12-05T15:30:00+00:00",
+          "missing_or_invalid_count": 1,
+          "active_days": 5,
+          "daily_counts_utc": {
+            "2026-12-01": 1,
+            "2026-12-02": 1,
+            "2026-12-03": 1,
+            "2026-12-04": 1,
+            "2026-12-05": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-05"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-017",
+          "SYNTH-018",
+          "SYNTH-019",
+          "SYNTH-020"
+        ],
+        "report_count": 4,
+        "shared_evidence_types": [
+          "payment_id",
+          "social_handle",
+          "url"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 36,
+            "indicator_type": "payment_id",
+            "connected_report_count": 4,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-017",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 81,
+                    "source_field": "original_message",
+                    "start_offset": 40,
+                    "end_offset": 54,
+                    "context_start": 35,
+                    "context_end": 91,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-018",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 87,
+                    "source_field": "original_message",
+                    "start_offset": 40,
+                    "end_offset": 54,
+                    "context_start": 35,
+                    "context_end": 91,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-019",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 94,
+                    "source_field": "original_message",
+                    "start_offset": 62,
+                    "end_offset": 76,
+                    "context_start": 0,
+                    "context_end": 80,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-020",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 97,
+                    "source_field": "original_message",
+                    "start_offset": 64,
+                    "end_offset": 78,
+                    "context_start": 0,
+                    "context_end": 81,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 37,
+            "indicator_type": "url",
+            "connected_report_count": 2,
+            "degree_centrality": 0.5,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-017",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 82,
+                    "source_field": "original_message",
+                    "start_offset": 64,
+                    "end_offset": 91,
+                    "context_start": 35,
+                    "context_end": 91,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-018",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 88,
+                    "source_field": "original_message",
+                    "start_offset": 64,
+                    "end_offset": 91,
+                    "context_start": 35,
+                    "context_end": 91,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 38,
+            "indicator_type": "social_handle",
+            "connected_report_count": 2,
+            "degree_centrality": 0.5,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-019",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 92,
+                    "source_field": "original_message",
+                    "start_offset": 14,
+                    "end_offset": 33,
+                    "context_start": 0,
+                    "context_end": 80,
+                    "contextual_role": "impersonated_seller_handle",
+                    "matched_rule_id": "HANDLE_REPORTED_SELLER",
+                    "extraction_method": "handle_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-020",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 95,
+                    "source_field": "original_message",
+                    "start_offset": 14,
+                    "end_offset": 33,
+                    "context_start": 0,
+                    "context_end": 81,
+                    "contextual_role": "impersonated_seller_handle",
+                    "matched_rule_id": "HANDLE_REPORTED_SELLER",
+                    "extraction_method": "handle_pattern"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-06T09:00:00+00:00",
+          "last_at": "2026-12-06T12:10:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 1,
+          "daily_counts_utc": {
+            "2026-12-06": 4
+          },
+          "peak_daily_count": 4,
+          "peak_days_utc": [
+            "2026-12-06"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-06T08:45:00+00:00",
+          "last_at": "2026-12-06T11:30:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 1,
+          "daily_counts_utc": {
+            "2026-12-06": 4
+          },
+          "peak_daily_count": 4,
+          "peak_days_utc": [
+            "2026-12-06"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-007",
+          "SYNTH-008",
+          "SYNTH-010"
+        ],
+        "report_count": 3,
+        "shared_evidence_types": [
+          "url"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 18,
+            "indicator_type": "url",
+            "connected_report_count": 3,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-007",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 42,
+                    "source_field": "original_message",
+                    "start_offset": 90,
+                    "end_offset": 122,
+                    "context_start": 57,
+                    "context_end": 122,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-008",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 46,
+                    "source_field": "original_message",
+                    "start_offset": 61,
+                    "end_offset": 93,
+                    "context_start": 36,
+                    "context_end": 120,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-010",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 54,
+                    "source_field": "original_message",
+                    "start_offset": 84,
+                    "end_offset": 116,
+                    "context_start": 12,
+                    "context_end": 117,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-02T12:00:00+00:00",
+          "last_at": "2026-12-05T10:30:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 3,
+          "daily_counts_utc": {
+            "2026-12-02": 1,
+            "2026-12-03": 1,
+            "2026-12-05": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-05"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-02T11:50:00+00:00",
+          "last_at": "2026-12-05T10:15:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 3,
+          "daily_counts_utc": {
+            "2026-12-02": 1,
+            "2026-12-03": 1,
+            "2026-12-05": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-05"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-034",
+          "SYNTH-035",
+          "SYNTH-036"
+        ],
+        "report_count": 3,
+        "shared_evidence_types": [
+          "payment_id",
+          "url"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 54,
+            "indicator_type": "url",
+            "connected_report_count": 3,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-034",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 125,
+                    "source_field": "original_message",
+                    "start_offset": 31,
+                    "end_offset": 59,
+                    "context_start": 0,
+                    "context_end": 90,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-035",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 131,
+                    "source_field": "original_message",
+                    "start_offset": 27,
+                    "end_offset": 55,
+                    "context_start": 0,
+                    "context_end": 91,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-036",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 136,
+                    "source_field": "original_message",
+                    "start_offset": 31,
+                    "end_offset": 59,
+                    "context_start": 0,
+                    "context_end": 87,
+                    "contextual_role": "suspicious_link",
+                    "matched_rule_id": "URL_IN_REPORTED_ACTION",
+                    "extraction_method": "passive_url"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "indicator_id": 56,
+            "indicator_type": "payment_id",
+            "connected_report_count": 3,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-034",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 129,
+                    "source_field": "original_message",
+                    "start_offset": 75,
+                    "end_offset": 89,
+                    "context_start": 3,
+                    "context_end": 90,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-035",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 135,
+                    "source_field": "original_message",
+                    "start_offset": 63,
+                    "end_offset": 77,
+                    "context_start": 0,
+                    "context_end": 91,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-036",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 140,
+                    "source_field": "original_message",
+                    "start_offset": 71,
+                    "end_offset": 85,
+                    "context_start": 0,
+                    "context_end": 87,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-05T14:00:00+00:00",
+          "last_at": "2026-12-09T14:00:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 3,
+          "daily_counts_utc": {
+            "2026-12-05": 1,
+            "2026-12-07": 1,
+            "2026-12-09": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-05",
+            "2026-12-07",
+            "2026-12-09"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-05T13:30:00+00:00",
+          "last_at": "2026-12-09T13:20:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 3,
+          "daily_counts_utc": {
+            "2026-12-05": 1,
+            "2026-12-07": 1,
+            "2026-12-09": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-05",
+            "2026-12-07",
+            "2026-12-09"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-009",
+          "SYNTH-011"
+        ],
+        "report_count": 2,
+        "shared_evidence_types": [
+          "payment_id"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 22,
+            "indicator_type": "payment_id",
+            "connected_report_count": 2,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-009",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 52,
+                    "source_field": "original_message",
+                    "start_offset": 62,
+                    "end_offset": 76,
+                    "context_start": 0,
+                    "context_end": 100,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-011",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 60,
+                    "source_field": "original_message",
+                    "start_offset": 102,
+                    "end_offset": 116,
+                    "context_start": 30,
+                    "context_end": 118,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-04T15:40:00+00:00",
+          "last_at": "2026-12-06T11:00:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 2,
+          "daily_counts_utc": {
+            "2026-12-04": 1,
+            "2026-12-06": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-04",
+            "2026-12-06"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-04T15:20:00+00:00",
+          "last_at": "2026-12-06T10:30:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 2,
+          "daily_counts_utc": {
+            "2026-12-04": 1,
+            "2026-12-06": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-04",
+            "2026-12-06"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-012",
+          "SYNTH-014"
+        ],
+        "report_count": 2,
+        "shared_evidence_types": [
+          "payment_id"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 28,
+            "indicator_type": "payment_id",
+            "connected_report_count": 2,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-012",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 63,
+                    "source_field": "original_message",
+                    "start_offset": 59,
+                    "end_offset": 73,
+                    "context_start": 37,
+                    "context_end": 80,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-014",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 69,
+                    "source_field": "original_message",
+                    "start_offset": 69,
+                    "end_offset": 83,
+                    "context_start": 45,
+                    "context_end": 90,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-01T08:00:00+00:00",
+          "last_at": "2026-12-03T09:00:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 2,
+          "daily_counts_utc": {
+            "2026-12-01": 1,
+            "2026-12-03": 1
+          },
+          "peak_daily_count": 1,
+          "peak_days_utc": [
+            "2026-12-01",
+            "2026-12-03"
+          ]
+        },
+        "incident_activity": {
+          "first_at": null,
+          "last_at": null,
+          "missing_or_invalid_count": 2,
+          "active_days": 0,
+          "daily_counts_utc": {},
+          "peak_daily_count": 0,
+          "peak_days_utc": []
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      },
+      {
+        "kind": "candidate_campaign",
+        "data_origin": "synthetic",
+        "report_ids": [
+          "SYNTH-021",
+          "SYNTH-022"
+        ],
+        "report_count": 2,
+        "shared_evidence_types": [
+          "payment_id"
+        ],
+        "shared_indicators": [
+          {
+            "indicator_id": 41,
+            "indicator_type": "payment_id",
+            "connected_report_count": 2,
+            "degree_centrality": 1.0,
+            "evidence_by_report": [
+              {
+                "report_id": "SYNTH-021",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 100,
+                    "source_field": "original_message",
+                    "start_offset": 43,
+                    "end_offset": 57,
+                    "context_start": 0,
+                    "context_end": 75,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              },
+              {
+                "report_id": "SYNTH-022",
+                "verification_status": "unverified_synthetic_fixture",
+                "provenance": {
+                  "source_kind": "synthetic_fixture",
+                  "fixture_sha256": "5e6e1deef9eda2f1c7380cf41b24f4ae4f7371123bd1c9fe08e3148eca5a8c8a"
+                },
+                "eligibility_reason": "typed_identifier_and_role",
+                "occurrences": [
+                  {
+                    "occurrence_id": 104,
+                    "source_field": "original_message",
+                    "start_offset": 36,
+                    "end_offset": 50,
+                    "context_start": 0,
+                    "context_end": 50,
+                    "contextual_role": "requested_payment_receiver",
+                    "matched_rule_id": "PAYMENT_DIRECTION",
+                    "extraction_method": "synthetic_fixture_pattern"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reporting_activity": {
+          "first_at": "2026-12-07T10:00:00+00:00",
+          "last_at": "2026-12-07T11:00:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 1,
+          "daily_counts_utc": {
+            "2026-12-07": 2
+          },
+          "peak_daily_count": 2,
+          "peak_days_utc": [
+            "2026-12-07"
+          ]
+        },
+        "incident_activity": {
+          "first_at": "2026-12-07T09:40:00+00:00",
+          "last_at": "2026-12-07T10:30:00+00:00",
+          "missing_or_invalid_count": 0,
+          "active_days": 1,
+          "daily_counts_utc": {
+            "2026-12-07": 2
+          },
+          "peak_daily_count": 2,
+          "peak_days_utc": [
+            "2026-12-07"
+          ]
+        },
+        "explanation": "Each report connects to another through one or more shared indicators with eligible strong evidence on both sides. Review the listed occurrences before drawing conclusions about who was involved."
+      }
+    ],
+    "reports_outside_candidates": 18,
+    "reviewed_groups": {
+      "CAMP_DEMO_A": {
+        "expected_reports": [
+          "SYNTH-001",
+          "SYNTH-002",
+          "SYNTH-003",
+          "SYNTH-004",
+          "SYNTH-005"
+        ],
+        "exact_component_found": false
+      },
+      "CAMP_MFS_B": {
+        "expected_reports": [
+          "SYNTH-007",
+          "SYNTH-008",
+          "SYNTH-010"
+        ],
+        "exact_component_found": true
+      },
+      "CAMP_TEMPORAL_H": {
+        "expected_reports": [
+          "SYNTH-034",
+          "SYNTH-035",
+          "SYNTH-036"
+        ],
+        "exact_component_found": true
+      }
+    },
+    "positive_pairs_grouped": 8,
+    "positive_pairs_reviewed": 8,
+    "negative_controls_grouped": [],
+    "negative_controls_reviewed": 5
+  },
+  "clustering": [
+    {
+      "feature": "word",
+      "seed": 42,
+      "n_init": 10,
+      "input_reports": 40,
+      "blank_reports": 0,
+      "unrepresented_nonblank_reports": 0,
+      "distinct_feature_samples": 39,
+      "unavailable_k": [],
+      "status": "ok",
+      "trials": [
+        {
+          "k": 1,
+          "wcss": 36.18642936146747,
+          "silhouette": null,
+          "labels_found": 1,
+          "elapsed_seconds": 0.017171,
+          "clusters": []
+        },
+        {
+          "k": 2,
+          "wcss": 34.467470048968046,
+          "silhouette": 0.02388136807999872,
+          "labels_found": 2,
+          "elapsed_seconds": 0.010651,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 21,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-023",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-016",
+                "SYNTH-015",
+                "SYNTH-034"
+              ],
+              "representative_terms": [
+                "/",
+                ":",
+                ".",
+                ". example",
+                "example",
+                "/ /"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 18,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-024",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-027",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-030",
+                "SYNTH-033",
+                "SYNTH-037",
+                "SYNTH-038",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-020"
+              ],
+              "representative_terms": [
+                ".",
+                "bdt",
+                "!",
+                "bdt .",
+                "for",
+                "facebook"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ],
+              [
+                "SYNTH-027",
+                "SYNTH-028"
+              ]
+            ],
+            "implied_unordered_pairs": 384
+          }
+        },
+        {
+          "k": 3,
+          "wcss": 32.83440396762599,
+          "silhouette": 0.03194553875887052,
+          "labels_found": 3,
+          "elapsed_seconds": 0.007134,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 18,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-029",
+                "SYNTH-033",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-034"
+              ],
+              "representative_terms": [
+                "/",
+                ":",
+                "/ /",
+                ": /",
+                "https",
+                "https :"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 12,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014",
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-030",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-026",
+                "SYNTH-019"
+              ],
+              "representative_terms": [
+                "!",
+                "bdt",
+                "facebook",
+                "page",
+                "call now",
+                "now"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 9,
+              "report_ids": [
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-037",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                ".",
+                "to",
+                "support",
+                "-",
+                "@",
+                "example ."
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-012",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 273
+          }
+        },
+        {
+          "k": 4,
+          "wcss": 31.544857471859913,
+          "silhouette": 0.036552640304651725,
+          "labels_found": 4,
+          "elapsed_seconds": 0.010752,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 9,
+              "report_ids": [
+                "SYNTH-014",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-030",
+                "SYNTH-033",
+                "SYNTH-037",
+                "SYNTH-038",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                "bdt .",
+                "500",
+                "500 bdt",
+                "call now",
+                "now",
+                "now !"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 19,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-029",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-034"
+              ],
+              "representative_terms": [
+                "/",
+                ":",
+                ".",
+                "/ /",
+                ": /",
+                "https"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-013",
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-019",
+                "SYNTH-011"
+              ],
+              "representative_terms": [
+                "page @",
+                "te",
+                "page",
+                "800",
+                "800 bdt",
+                "@ shop_clone_example"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-012",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                "support",
+                "-",
+                "to",
+                ".",
+                "test",
+                "test -"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 251
+          }
+        },
+        {
+          "k": 5,
+          "wcss": 30.1197147083324,
+          "silhouette": 0.03424620197822621,
+          "labels_found": 5,
+          "elapsed_seconds": 0.010898,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-030",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-040"
+              ],
+              "representative_terms": [
+                "\u0995\u09b0\u09a4\u09c7",
+                "\u098f",
+                "\u098f\u09ac\u0982",
+                "\u0964",
+                "bdt \u09aa\u09be\u09a0\u09bf\u09af\u09bc\u09c7\u099b\u09bf",
+                "otp"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010"
+              ],
+              "representative_report_ids": [
+                "SYNTH-010",
+                "SYNTH-008",
+                "SYNTH-007"
+              ],
+              "representative_terms": [
+                "alert",
+                "mfs",
+                "- alert",
+                "alert .",
+                "mfs -",
+                "/"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-026",
+                "SYNTH-025"
+              ],
+              "representative_terms": [
+                "!",
+                "facebook",
+                "bdt",
+                "call now",
+                "now",
+                "now !"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 15,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-014",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-033",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-034"
+              ],
+              "representative_terms": [
+                "/",
+                ":",
+                "/ /",
+                ": /",
+                "https",
+                "https :"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 10,
+              "report_ids": [
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027",
+                "SYNTH-029",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-037",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                ".",
+                "to",
+                "support",
+                "-",
+                "@",
+                "example ."
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 195
+          }
+        },
+        {
+          "k": 6,
+          "wcss": 28.845316183463463,
+          "silhouette": 0.04507642407645805,
+          "labels_found": 6,
+          "elapsed_seconds": 0.013063,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014",
+                "SYNTH-029",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              "representative_terms": [
+                "!",
+                "20000",
+                "20000 bdt",
+                "bdt cashback",
+                "cashback",
+                "congrats"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                ".",
+                "support",
+                "-",
+                "to",
+                "@",
+                "example ."
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 12,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-034"
+              ],
+              "representative_terms": [
+                "/",
+                ":",
+                "/ /",
+                ": /",
+                "https",
+                "https :"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-011",
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-011"
+              ],
+              "representative_terms": [
+                "page @",
+                "page",
+                "800",
+                "800 bdt",
+                "@ shop_clone_example",
+                "advance dite"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-033",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                "500",
+                "500 bdt",
+                "call now",
+                "now",
+                "now !",
+                "bdt ."
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-009",
+                "SYNTH-010",
+                "SYNTH-030",
+                "SYNTH-036"
+              ],
+              "representative_report_ids": [
+                "SYNTH-010",
+                "SYNTH-007",
+                "SYNTH-008"
+              ],
+              "representative_terms": [
+                "/",
+                "\u09a6\u09bf\u09a8",
+                "alert",
+                "mfs",
+                "- alert",
+                "alert ."
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-012",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 144
+          }
+        },
+        {
+          "k": 7,
+          "wcss": 27.76417564904788,
+          "silhouette": 0.05654613468806835,
+          "labels_found": 7,
+          "elapsed_seconds": 0.012568,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-032",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-004"
+              ],
+              "representative_terms": [
+                "/",
+                "jobs",
+                "jobs .",
+                "/ jobs",
+                ":",
+                "."
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                "bdt .",
+                "call now",
+                "now",
+                "now !",
+                "fake",
+                "call"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-013",
+                "SYNTH-021",
+                "SYNTH-023",
+                "SYNTH-024"
+              ],
+              "representative_report_ids": [
+                "SYNTH-003",
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              "representative_terms": [
+                "-",
+                "test",
+                "test -",
+                "- 001",
+                "001",
+                "."
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 9,
+              "report_ids": [
+                "SYNTH-005",
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-030",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-036",
+                "SYNTH-034",
+                "SYNTH-035"
+              ],
+              "representative_terms": [
+                "/",
+                "\u0964",
+                "bonus",
+                "\u0995\u09b0\u09a4\u09c7",
+                "\u0995\u09b0\u09c1\u09a8",
+                "\u098f"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-006",
+                "SYNTH-012",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-001",
+                "SYNTH-017",
+                "SYNTH-006"
+              ],
+              "representative_terms": [
+                "/",
+                "pay",
+                "shop",
+                "shop .",
+                "bdt",
+                "bdt required"
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-022",
+                "SYNTH-027",
+                "SYNTH-029",
+                "SYNTH-031"
+              ],
+              "representative_report_ids": [
+                "SYNTH-010",
+                "SYNTH-008",
+                "SYNTH-007"
+              ],
+              "representative_terms": [
+                "verify",
+                ".",
+                "alert",
+                "-",
+                "mfs",
+                "your"
+              ]
+            },
+            {
+              "cluster": 6,
+              "distinct_samples": 2,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-019"
+              ],
+              "representative_terms": [
+                "800",
+                "800 bdt",
+                "@ shop_clone_example",
+                "advance dite",
+                "bdt advance",
+                "bolche"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 108
+          }
+        },
+        {
+          "k": 8,
+          "wcss": 26.33935961560527,
+          "silhouette": 0.05379076398415977,
+          "labels_found": 8,
+          "elapsed_seconds": 0.016885,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-032",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-004"
+              ],
+              "representative_terms": [
+                "/",
+                "jobs",
+                "jobs .",
+                "/ jobs",
+                ":",
+                "."
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                "bdt .",
+                "call now",
+                "now",
+                "now !",
+                "fake",
+                "call"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-005",
+                "SYNTH-014",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036"
+              ],
+              "representative_report_ids": [
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036"
+              ],
+              "representative_terms": [
+                "/",
+                "bonus",
+                "/ bonus",
+                "/ portal",
+                "payment_id_008",
+                "portal"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-006",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-029",
+                "SYNTH-031",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-001",
+                "SYNTH-017",
+                "SYNTH-006"
+              ],
+              "representative_terms": [
+                "pay",
+                "/",
+                "shop",
+                "shop .",
+                ".",
+                "order"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010"
+              ],
+              "representative_report_ids": [
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-007"
+              ],
+              "representative_terms": [
+                "/",
+                "alert",
+                "mfs",
+                "-",
+                "- alert",
+                "alert ."
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-013",
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-019",
+                "SYNTH-013"
+              ],
+              "representative_terms": [
+                "te",
+                "800",
+                "800 bdt",
+                "@ shop_clone_example",
+                "advance dite",
+                "bdt advance"
+              ]
+            },
+            {
+              "cluster": 6,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-012",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                "support",
+                "-",
+                "to",
+                ".",
+                "test",
+                "test -"
+              ]
+            },
+            {
+              "cluster": 7,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-030",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-040"
+              ],
+              "representative_terms": [
+                "\u0995\u09b0\u09a4\u09c7",
+                "\u098f",
+                "\u098f\u09ac\u0982",
+                "\u0964",
+                "bdt \u09aa\u09be\u09a0\u09bf\u09af\u09bc\u09c7\u099b\u09bf",
+                "otp"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 86
+          }
+        }
+      ],
+      "elbow": {
+        "status": "exploratory",
+        "distances": [
+          {
+            "k": 2,
+            "distance": 0.022421241662099835
+          },
+          {
+            "k": 3,
+            "distance": 0.03867458893765714
+          },
+          {
+            "k": 4,
+            "distance": 0.030260188883280033
+          },
+          {
+            "k": 5,
+            "distance": 0.031582801251099996
+          },
+          {
+            "k": 6,
+            "distance": 0.02208064278543666
+          },
+          {
+            "k": 7,
+            "distance": -0.0012991502552708552
+          }
+        ],
+        "largest_bend_k": 3
+      },
+      "elapsed_seconds": 0.184439
+    },
+    {
+      "feature": "char",
+      "seed": 42,
+      "n_init": 10,
+      "input_reports": 40,
+      "blank_reports": 0,
+      "unrepresented_nonblank_reports": 0,
+      "distinct_feature_samples": 39,
+      "unavailable_k": [],
+      "status": "ok",
+      "trials": [
+        {
+          "k": 1,
+          "wcss": 36.21739520060788,
+          "silhouette": null,
+          "labels_found": 1,
+          "elapsed_seconds": 0.00867,
+          "clusters": []
+        },
+        {
+          "k": 2,
+          "wcss": 34.67257886377572,
+          "silhouette": 0.021420957247743296,
+          "labels_found": 2,
+          "elapsed_seconds": 0.00816,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 29,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-003",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-009",
+                "SYNTH-010",
+                "SYNTH-011",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-030",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-038",
+                "SYNTH-039",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-002"
+              ],
+              "representative_terms": [
+                " pa",
+                "pay",
+                " pay",
+                "ent",
+                " bdt ",
+                "bdt "
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 10,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-024",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-027",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-026"
+              ],
+              "representative_terms": [
+                "ke ",
+                " bdt.",
+                "bdt.",
+                "dt.",
+                " no",
+                "ace"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-012",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ],
+              [
+                "SYNTH-027",
+                "SYNTH-028"
+              ]
+            ],
+            "implied_unordered_pairs": 480
+          }
+        },
+        {
+          "k": 3,
+          "wcss": 33.28664018830521,
+          "silhouette": 0.022547379895348312,
+          "labels_found": 3,
+          "elapsed_seconds": 0.014135,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-007",
+                "SYNTH-010",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-027",
+                "SYNTH-032"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-002"
+              ],
+              "representative_terms": [
+                "job",
+                ".ex",
+                ".exa",
+                ".exam",
+                "bs.",
+                "bs.e"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-026"
+              ],
+              "representative_terms": [
+                "ke ",
+                " bdt.",
+                "bdt.",
+                "dt.",
+                "ace",
+                "aceb"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 23,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-003",
+                "SYNTH-005",
+                "SYNTH-006",
+                "SYNTH-008",
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-030",
+                "SYNTH-031",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-038",
+                "SYNTH-039",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-003"
+              ],
+              "representative_terms": [
+                " pa",
+                "pay",
+                " pay",
+                "ent",
+                "000",
+                " paym"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-012",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 332
+          }
+        },
+        {
+          "k": 4,
+          "wcss": 31.928388230538438,
+          "silhouette": 0.026472749973058117,
+          "labels_found": 4,
+          "elapsed_seconds": 0.009728,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-010",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-027",
+                "SYNTH-032"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-002"
+              ],
+              "representative_terms": [
+                "job",
+                "bs.",
+                "bs.e",
+                "bs.ex",
+                "jobs",
+                "jobs."
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-026"
+              ],
+              "representative_terms": [
+                "ke ",
+                " bdt.",
+                "bdt.",
+                "dt.",
+                "ace",
+                "aceb"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 14,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-003",
+                "SYNTH-006",
+                "SYNTH-008",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-031",
+                "SYNTH-038",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-001",
+                "SYNTH-003",
+                "SYNTH-021"
+              ],
+              "representative_terms": [
+                " pa",
+                "pay",
+                " pay",
+                " te",
+                " to",
+                " bdt "
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 10,
+              "report_ids": [
+                "SYNTH-005",
+                "SYNTH-007",
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-030",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-036",
+                "SYNTH-034",
+                "SYNTH-035"
+              ],
+              "representative_terms": [
+                " \u0995\u09b0",
+                "\u09cd\u09af\u09be",
+                "bon",
+                "bonu",
+                "bonus",
+                "nus"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 199
+          }
+        },
+        {
+          "k": 5,
+          "wcss": 30.753138240415154,
+          "silhouette": 0.025297166613398633,
+          "labels_found": 5,
+          "elapsed_seconds": 0.011439,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-021",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027"
+              ],
+              "representative_report_ids": [
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-027"
+              ],
+              "representative_terms": [
+                "rt.",
+                "rt.e",
+                "rt.ex",
+                "t.e",
+                "t.ex",
+                "t.exa"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 11,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-030",
+                "SYNTH-031",
+                "SYNTH-032",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-002"
+              ],
+              "representative_terms": [
+                "job",
+                " \u0995\u09b0",
+                "bs.",
+                "bs.e",
+                "bs.ex",
+                "jobs"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-026"
+              ],
+              "representative_terms": [
+                "ke ",
+                " bdt.",
+                "bdt.",
+                "dt.",
+                "ace",
+                "aceb"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 9,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-006",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-022",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-038",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-001"
+              ],
+              "representative_terms": [
+                " pa",
+                "pay",
+                "us ",
+                " pay",
+                "bon",
+                "bonu"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-009",
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              "representative_report_ids": [
+                "SYNTH-013",
+                "SYNTH-012",
+                "SYNTH-003"
+              ],
+              "representative_terms": [
+                "000",
+                " 20",
+                " 200",
+                " 2000",
+                "2000",
+                "000 "
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 155
+          }
+        },
+        {
+          "k": 6,
+          "wcss": 29.328622407240445,
+          "silhouette": 0.037007972257519284,
+          "labels_found": 6,
+          "elapsed_seconds": 0.017171,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-011",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027",
+                "SYNTH-031",
+                "SYNTH-033"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-027",
+                "SYNTH-022"
+              ],
+              "representative_terms": [
+                "ppo",
+                "ppor",
+                "pport",
+                "sup",
+                "supp",
+                "suppo"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-005",
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-009",
+                "SYNTH-010",
+                "SYNTH-030"
+              ],
+              "representative_report_ids": [
+                "SYNTH-007",
+                "SYNTH-010",
+                "SYNTH-008"
+              ],
+              "representative_terms": [
+                " \u0995\u09b0",
+                "ale",
+                "aler",
+                "alert",
+                "ert",
+                "lert"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-029",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-026"
+              ],
+              "representative_terms": [
+                " bdt.",
+                "bdt.",
+                "dt.",
+                "ace",
+                "aceb",
+                "acebo"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-021",
+                "SYNTH-038",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-001",
+                "SYNTH-004",
+                "SYNTH-017"
+              ],
+              "representative_terms": [
+                "ent",
+                "pay",
+                " pa",
+                "and",
+                " pay",
+                "nt "
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-032"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-032"
+              ],
+              "representative_terms": [
+                "job",
+                " reg",
+                " regi",
+                "egis",
+                "egist",
+                "gis"
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 9,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-006",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-014",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-035",
+                "SYNTH-034",
+                "SYNTH-013"
+              ],
+              "representative_terms": [
+                "000",
+                " pa",
+                "000 ",
+                "000 b",
+                " pay",
+                "pay"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-012",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-013",
+                "SYNTH-014"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 124
+          }
+        },
+        {
+          "k": 7,
+          "wcss": 27.708403115398003,
+          "silhouette": 0.0658405363757125,
+          "labels_found": 7,
+          "elapsed_seconds": 0.029867,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-010",
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-032"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016",
+                "SYNTH-002"
+              ],
+              "representative_terms": [
+                "job",
+                " reg",
+                " regi",
+                "egis",
+                "egist",
+                "gis"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-033",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-026",
+                "SYNTH-025",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                "ke ",
+                " bdt.",
+                "bdt.",
+                "dt.",
+                " now",
+                " now!"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-008",
+                "SYNTH-013",
+                "SYNTH-021",
+                "SYNTH-023",
+                "SYNTH-024"
+              ],
+              "representative_report_ids": [
+                "SYNTH-003",
+                "SYNTH-021",
+                "SYNTH-008"
+              ],
+              "representative_terms": [
+                " te",
+                " tes",
+                " test",
+                "-00",
+                "est-",
+                "st-"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-005",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036"
+              ],
+              "representative_report_ids": [
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036"
+              ],
+              "representative_terms": [
+                "bon",
+                "bonu",
+                "bonus",
+                "nus",
+                "nus ",
+                "onu"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 11,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-004",
+                "SYNTH-006",
+                "SYNTH-012",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-022",
+                "SYNTH-027",
+                "SYNTH-029",
+                "SYNTH-031",
+                "SYNTH-038",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-001",
+                "SYNTH-017",
+                "SYNTH-006"
+              ],
+              "representative_terms": [
+                " to",
+                "pay",
+                " to ",
+                "to ",
+                " pa",
+                " pay"
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 6,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-009",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-030",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-009",
+                "SYNTH-040",
+                "SYNTH-011"
+              ],
+              "representative_terms": [
+                "\u09cd\u09af\u09be",
+                " \u0995\u09b0",
+                "\u09be\u0995\u09be",
+                "\u09be\u09b0 ",
+                "\u09bf\u09af\u09bc",
+                "\u09af\u09bc\u09c7"
+              ]
+            },
+            {
+              "cluster": 6,
+              "distinct_samples": 2,
+              "report_ids": [
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-020",
+                "SYNTH-019"
+              ],
+              "representative_terms": [
+                " 80",
+                " 800",
+                " 800 ",
+                " @s",
+                " @sh",
+                " @sho"
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-001",
+                "SYNTH-006"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 123
+          }
+        },
+        {
+          "k": 8,
+          "wcss": 26.315205654034393,
+          "silhouette": 0.07206165016750213,
+          "labels_found": 8,
+          "elapsed_seconds": 0.023658,
+          "clusters": [
+            {
+              "cluster": 0,
+              "distinct_samples": 4,
+              "report_ids": [
+                "SYNTH-025",
+                "SYNTH-026",
+                "SYNTH-028",
+                "SYNTH-037"
+              ],
+              "representative_report_ids": [
+                "SYNTH-026",
+                "SYNTH-025",
+                "SYNTH-028"
+              ],
+              "representative_terms": [
+                " bdt.",
+                "bdt.",
+                "dt.",
+                " now",
+                " now!",
+                "all n"
+              ]
+            },
+            {
+              "cluster": 1,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-001",
+                "SYNTH-019",
+                "SYNTH-020"
+              ],
+              "representative_report_ids": [
+                "SYNTH-019",
+                "SYNTH-020",
+                "SYNTH-001"
+              ],
+              "representative_terms": [
+                " adv",
+                " adva",
+                "adv",
+                "adva",
+                "advan",
+                "dva"
+              ]
+            },
+            {
+              "cluster": 2,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-021",
+                "SYNTH-022",
+                "SYNTH-023",
+                "SYNTH-024",
+                "SYNTH-027",
+                "SYNTH-031",
+                "SYNTH-033"
+              ],
+              "representative_report_ids": [
+                "SYNTH-023",
+                "SYNTH-022",
+                "SYNTH-027"
+              ],
+              "representative_terms": [
+                "ppo",
+                "ppor",
+                "pport",
+                "sup",
+                "supp",
+                "suppo"
+              ]
+            },
+            {
+              "cluster": 3,
+              "distinct_samples": 2,
+              "report_ids": [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              "representative_report_ids": [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              "representative_terms": [
+                "job",
+                " dai",
+                " dail",
+                " ea",
+                " ear",
+                " earn"
+              ]
+            },
+            {
+              "cluster": 4,
+              "distinct_samples": 7,
+              "report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-005",
+                "SYNTH-011",
+                "SYNTH-014",
+                "SYNTH-032",
+                "SYNTH-038"
+              ],
+              "representative_report_ids": [
+                "SYNTH-002",
+                "SYNTH-004",
+                "SYNTH-014"
+              ],
+              "representative_terms": [
+                "ion",
+                "tio",
+                "tion",
+                " \u0995\u09b0",
+                "ent",
+                "ati"
+              ]
+            },
+            {
+              "cluster": 5,
+              "distinct_samples": 3,
+              "report_ids": [
+                "SYNTH-009",
+                "SYNTH-030",
+                "SYNTH-040"
+              ],
+              "representative_report_ids": [
+                "SYNTH-009",
+                "SYNTH-040",
+                "SYNTH-030"
+              ],
+              "representative_terms": [
+                "\u09bf\u09af\u09bc",
+                " \u0995\u09b0",
+                "\u09af\u09bc\u09c7\u099b",
+                "\u09af\u09bc\u09c7\u099b\u09bf",
+                "\u09bc\u09c7\u099b",
+                "\u09bc\u09c7\u099b\u09bf"
+              ]
+            },
+            {
+              "cluster": 6,
+              "distinct_samples": 5,
+              "report_ids": [
+                "SYNTH-007",
+                "SYNTH-008",
+                "SYNTH-010",
+                "SYNTH-029",
+                "SYNTH-039"
+              ],
+              "representative_report_ids": [
+                "SYNTH-010",
+                "SYNTH-008",
+                "SYNTH-007"
+              ],
+              "representative_terms": [
+                "ver",
+                "ale",
+                "aler",
+                "alert",
+                "ert",
+                "lert"
+              ]
+            },
+            {
+              "cluster": 7,
+              "distinct_samples": 8,
+              "report_ids": [
+                "SYNTH-003",
+                "SYNTH-006",
+                "SYNTH-012",
+                "SYNTH-013",
+                "SYNTH-017",
+                "SYNTH-018",
+                "SYNTH-034",
+                "SYNTH-035",
+                "SYNTH-036"
+              ],
+              "representative_report_ids": [
+                "SYNTH-035",
+                "SYNTH-034",
+                "SYNTH-013"
+              ],
+              "representative_terms": [
+                "000",
+                " pa",
+                " fe",
+                " fee",
+                " fee ",
+                "ee "
+              ]
+            }
+          ],
+          "annotation_review": {
+            "positive_text_pairs": 6,
+            "same_cluster_positive_pairs": [
+              [
+                "SYNTH-012",
+                "SYNTH-013"
+              ],
+              [
+                "SYNTH-015",
+                "SYNTH-016"
+              ],
+              [
+                "SYNTH-017",
+                "SYNTH-018"
+              ],
+              [
+                "SYNTH-019",
+                "SYNTH-020"
+              ]
+            ],
+            "graph_negative_controls_with_messages": 5,
+            "same_cluster_graph_negative_pairs": [
+              [
+                "SYNTH-022",
+                "SYNTH-023"
+              ],
+              [
+                "SYNTH-021",
+                "SYNTH-024"
+              ],
+              [
+                "SYNTH-025",
+                "SYNTH-026"
+              ]
+            ],
+            "implied_unordered_pairs": 101
+          }
+        }
+      ],
+      "elbow": {
+        "status": "exploratory",
+        "distances": [
+          {
+            "k": 2,
+            "distance": 0.009298742497076882
+          },
+          {
+            "k": 3,
+            "distance": 0.007252168768939375
+          },
+          {
+            "k": 4,
+            "distance": 0.003228510503586559
+          },
+          {
+            "k": 5,
+            "distance": -0.013863159809260396
+          },
+          {
+            "k": 6,
+            "distance": -0.013154972109811959
+          },
+          {
+            "k": 7,
+            "distance": 0.0015282301129144456
+          }
+        ],
+        "largest_bend_k": 2
+      },
+      "elapsed_seconds": 0.170896
+    }
+  ],
+  "retrieval_comparison": {
+    "top_k": 5,
+    "annotated_ordered_pairs": 12,
+    "hits": {
+      "exact_duplicates": 2,
+      "template_matches": 0,
+      "punctuation_variant": 2,
+      "word_matches": 10,
+      "character_matches": 9,
+      "combined_matches": 9
+    },
+    "pair_details": [
+      {
+        "group": "DUP_EXACT_01",
+        "query": "SYNTH-017",
+        "expected_match": "SYNTH-018",
+        "ranks": {
+          "exact_duplicates": 1,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "DUP_EXACT_01",
+        "query": "SYNTH-018",
+        "expected_match": "SYNTH-017",
+        "ranks": {
+          "exact_duplicates": 1,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "DUP_NEAR_02",
+        "query": "SYNTH-019",
+        "expected_match": "SYNTH-020",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "DUP_NEAR_02",
+        "query": "SYNTH-020",
+        "expected_match": "SYNTH-019",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "TPL_JOB_01",
+        "query": "SYNTH-015",
+        "expected_match": "SYNTH-016",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": 1,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "TPL_JOB_01",
+        "query": "SYNTH-016",
+        "expected_match": "SYNTH-015",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": 1,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-012",
+        "expected_match": "SYNTH-013",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-012",
+        "expected_match": "SYNTH-014",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 5,
+          "character_matches": 16,
+          "punctuation_variant": null,
+          "combined_matches": 7
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-013",
+        "expected_match": "SYNTH-012",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 1,
+          "character_matches": 1,
+          "punctuation_variant": null,
+          "combined_matches": 1
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-013",
+        "expected_match": "SYNTH-014",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 20,
+          "character_matches": 20,
+          "punctuation_variant": null,
+          "combined_matches": 24
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-014",
+        "expected_match": "SYNTH-012",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 2,
+          "character_matches": 4,
+          "punctuation_variant": null,
+          "combined_matches": 2
+        }
+      },
+      {
+        "group": "TPL_LOTTERY_01",
+        "query": "SYNTH-014",
+        "expected_match": "SYNTH-013",
+        "ranks": {
+          "exact_duplicates": null,
+          "template_matches": null,
+          "word_matches": 6,
+          "character_matches": 16,
+          "punctuation_variant": null,
+          "combined_matches": 9
+        }
+      }
+    ],
+    "negative_directions_with_messages": 10,
+    "these_negative_directions_in_top_k": {
+      "exact_duplicates": 0,
+      "template_matches": 0,
+      "punctuation_variant": 0,
+      "word_matches": 10,
+      "character_matches": 10,
+      "combined_matches": 10
+    },
+    "new_equal_template_pairs": [
+      [
+        "SYNTH-015",
+        "SYNTH-016"
+      ]
+    ],
+    "new_pairs_without_positive_text_annotation": [],
+    "elapsed_seconds": 0.346164
+  }
+}
