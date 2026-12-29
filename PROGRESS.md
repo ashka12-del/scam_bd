@@ -281,3 +281,8 @@
 ## 7. Next Checkpoint
 
 - Review the competition release before further changes.
+
+## Competition UI polish — 2026-12-29
+
+- Added page subtitles, an evidence-first Overview hero with the four-step investigation flow, and refreshed Streamlit styling for cards, buttons, inputs, tables, alerts, and navigation.
+- No model, graph, dataset, or investigation logic was changed.

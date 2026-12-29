@@ -69,6 +69,14 @@ def _activity_lines(report_days: dict, incident_days: dict | None = None, *, hei
 
 
 def overview(connection, origin: str) -> None:
+    st.html(
+        '<section class="ops-hero"><div><span class="ops-eyebrow">Evidence-first investigation</span>'
+        '<h2>One suspicious message can reveal a wider pattern.</h2>'
+        '<p>Analyze the message, extract indicators with their roles, then follow shared evidence '
+        'across reports to find candidate campaigns — with uncertainty kept visible.</p></div>'
+        '<ol class="ops-flow"><li><b>1</b><span>Analyze</span></li><li><b>2</b><span>Verify</span></li>'
+        '<li><b>3</b><span>Investigate</span></li><li><b>4</b><span>Discover</span></li></ol></section>'
+    )
     graph = build_evidence_graph(connection, data_origin=origin)
     summary = graph_summary(graph)
     types = summary["indicator_types"]

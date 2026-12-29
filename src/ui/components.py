@@ -16,6 +16,15 @@ PAGE_ICONS = {
     "evaluate": "monitoring",
 }
 
+PAGE_SUBTITLES = {
+    "overview": "See the whole investigation picture before you open a case.",
+    "analyze": "Paste a suspicious message and preview evidence before saving it.",
+    "verify": "Check a payment number, link, or identifier before you send money.",
+    "investigate": "Follow shared evidence between reports without overstating what it proves.",
+    "campaign": "Review candidate groups formed only from strong shared evidence.",
+    "evaluate": "Inspect saved model results, limits, and deployment decisions.",
+}
+
 
 def navigation_label(section: str) -> str:
     return f":material/{PAGE_ICONS[section]}: {PAGES[section]}"
@@ -25,7 +34,7 @@ def workspace_brand() -> None:
     st.html(
         '<div class="ops-brand"><span class="ops-brand-mark" aria-hidden="true">'
         '<i></i><i></i><i></i></span><span><strong>ScamGraph<span class="ops-brand-bd"> BD</span></strong>'
-        '<small>Investigation workspace</small></span></div>'
+        '<small>Scam intelligence for Bangladesh</small></span></div>'
     )
 
 
@@ -39,6 +48,7 @@ def workspace_header(origin: str, page: str, *, connected: bool = False) -> None
         f'<span class="ops-health {tone}"><i aria-hidden="true"></i>{health}</span></div></div>'
     )
     st.title(PAGES[page])
+    st.html(f'<p class="ops-page-subtitle">{escape(PAGE_SUBTITLES[page])}</p>')
 
 
 def section_heading(title: str, detail: str | None = None) -> None:
